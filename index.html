@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 목소리 변동폭 측정기</title>
+<meta name="claude:search" content="Voice repeat-recording variability tool. You record or upload the same sung note several times, see how much each vocal measure naturally wobbles (pitch error, steadiness, vibrato, clarity), then record a changed attempt and see whether it moved outside that natural range. Light card layout with tables and small dot charts. Also called a voice consistency or singing practice tracker.">
+<meta name="description" content="내 목소리 반복 녹음 변동폭 측정기">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--ink:#23211d;--mut:#6d675d;--line:#e4dfd5;--acc:#c2410c;--good:#15803d;--bad:#b91c1c;--neu:#1d4ed8;--band:#dbeafe}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 80px}
+h1{font-size:24px;margin:8px 0 4px}
+h2{font-size:17px;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:4px}
+select,input[type=text]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-width:150px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;color:var(--ink)}
+button:hover{background:#faf8f3}
+button.rec{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700;padding:12px 26px;font-size:16px}
+button.rec.on{background:#7f1d1d;border-color:#7f1d1d}
+button:disabled{opacity:.5;cursor:default}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg label{flex-direction:row;align-items:center;padding:7px 14px;cursor:pointer;color:var(--ink);font-size:14px;background:#fff}
+.seg input{display:none}
+.seg label:has(input:checked){background:var(--ink);color:#fff}
+.meter{height:10px;background:#eee;border-radius:5px;overflow:hidden;width:240px}
+.meter i{display:block;height:100%;width:0;background:#16a34a;transition:width .06s}
+.meter i.hot{background:#dc2626}
+.tip{font-size:13px;color:var(--mut)}
+.tip b{color:var(--ink)}
+.warn{background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:8px 12px;font-size:13.5px;margin:8px 0}
+.err{background:#fee2e2;border-color:#fca5a5}
+.ok{background:#dcfce7;border-color:#86efac}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;color:var(--mut);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:9px;font-weight:700;margin-left:5px;vertical-align:1px}
+.bA{background:#dcfce7;color:#166534}.bB{background:#fef3c7;color:#92400e}.bR{background:#e5e7eb;color:#374151}
+.strip{position:relative;height:24px;min-width:230px}
+.strip .ax{position:absolute;left:0;right:0;top:11px;height:2px;background:#e5e7eb}
+.strip .band{position:absolute;top:4px;height:16px;background:var(--band);border-radius:3px;border:1px solid #93c5fd}
+.strip .mean{position:absolute;top:2px;width:2px;height:20px;background:#1e3a8a}
+.strip .d{position:absolute;top:7px;width:9px;height:9px;border-radius:50%;margin-left:-4px;background:#9ca3af}
+.strip .t{background:var(--acc);width:11px;height:11px;top:6px;margin-left:-5px;border:1px solid #fff}
+.strip .tm{position:absolute;top:1px;width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--acc);margin-left:-6px}
+.v-good{color:var(--good);font-weight:700}.v-bad{color:var(--bad);font-weight:700}.v-neu{color:var(--neu);font-weight:700}.v-no{color:var(--mut)}
+.fb li{margin:5px 0}
+.fb .tag{font-weight:700}
+.legend{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.legend span{display:inline-block;margin-right:14px}
+.dotg,.dotr{display:inline-block;width:9px;height:9px;border-radius:50%;vertical-align:-1px;margin-right:4px}
+.dotg{background:#9ca3af}.dotr{background:var(--acc)}
+.takes td{font-size:13px}
+.takes audio{height:28px;width:200px}
+details summary{cursor:pointer;color:var(--mut)}
+.big{font-size:20px;font-weight:700}
+.kpi{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.kpi div{background:#faf8f3;border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-width:120px}
+.kpi small{display:block;color:var(--mut);font-size:12px}
+.kpi b{font-size:19px}
+.mrow{display:grid;grid-template-columns:200px 1fr 250px 170px;gap:6px 14px;align-items:center;padding:9px 2px;border-bottom:1px solid var(--line)}
+.mname{font-weight:600}
+.mnum{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--mut)}
+.mnum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.mver{font-size:14px}
+@media (max-width:860px){
+  .mrow{grid-template-columns:1fr;gap:4px;padding:11px 2px}
+  .mstrip .strip{min-width:0}
+}
+.take{border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin:0 0 8px;background:#fff}
+.take.tr{border-left:4px solid var(--acc)}
+.take .t1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.take .t1 select{min-width:0;width:auto;padding:5px 8px;font-size:14px}
+.take .chk{flex-direction:row;align-items:center;gap:6px;width:auto;font-size:13px}
+.take .t2{margin:3px 0}
+.take .t3{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13.5px;margin:4px 0}
+.take .t3 b{font-variant-numeric:tabular-nums}
+.take .t4{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.take .t4 button{padding:6px 12px;font-size:13px}
+.row>div{flex:1 1 220px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll table{min-width:640px}
+textarea{width:100%;min-height:90px;font:12px/1.4 monospace;border:1px solid var(--line);border-radius:8px;padding:8px}
+.mode{font-size:13.5px;background:#eef2ff;border:1px solid #c7d2fe;border-radius:10px;padding:9px 13px;margin:0 0 14px}
+@media (max-width:640px){
+  .wrap{padding:12px 10px 60px}
+  .card{padding:13px 12px}
+  h1{font-size:21px}
+  input[type=text],select{font-size:16px;min-width:0;width:100%}
+  label{width:100%}
+  .seg label{flex:1;justify-content:center;padding:10px 6px}
+  .row{gap:10px}
+  button{padding:10px 14px}
+  button.rec{width:100%}
+  .meter{width:100%}
+  .strip{min-width:170px}
+  .takes audio{width:150px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>내 목소리 변동폭 측정기</h1>
+  <p class="sub">같은 소리를 여러 번 녹음하면 지표가 얼마나 저절로 흔들리는지(자연 변동폭)를 알 수 있습니다. 그 뒤 연습한 소리가 그 폭을 <b>벗어나야만</b> "변했다"고 판정합니다. 오디오는 이 컴퓨터 밖으로 나가지 않습니다.</p>
+
+  <div class="mode" id="mode" style="display:none"></div>
+
+  <div class="card">
+    <h2>① 무엇을 녹음할까</h2>
+    <div class="row">
+      <label>과제
+        <select id="task">
+          <option value="hold5">한 음 5초 길게 (아~)</option>
+          <option value="mpt">한 음 최대한 길게 (숨 끝까지)</option>
+          <option value="phrase">구절 부르기 (같은 구절 반복)</option>
+        </select>
+      </label>
+      <label>목표 음 (선택, 예: A3, C4, F#3)
+        <input type="text" id="target" placeholder="비우면 음정 오차는 생략" size="12">
+      </label>
+      <button id="refTone" title="목표 음을 2초 들려줍니다. 이어폰을 끼고 들으세요">▶ 기준음 듣기</button>
+      <label>이번 묶음
+        <span class="seg">
+          <label><input type="radio" name="grp" value="base" checked>기준 (평소대로)</label>
+          <label><input type="radio" name="grp" value="trial">시도 (고쳐 본 소리)</label>
+        </span>
+      </label>
+      <label>메모 (선택)
+        <input type="text" id="memo" placeholder="예: 어깨 힘 빼고" size="22">
+      </label>
+    </div>
+    <p class="tip" style="margin-top:10px"><b>순서</b> — ⓐ 먼저 <b>기준</b>으로 같은 방식 <b>5번 이상</b>(되도록 10번, 하루 이상에 나눠) 녹음 → ⓑ 변동폭이 나오면 → ⓒ 고쳐 보려는 방법으로 <b>시도</b>를 2~3번 녹음 → ⓓ 아래 판정표 확인.<br>
+    <b>조건 고정</b> — 마이크와 입 사이 거리·각도, 방, 앉은/선 자세, 이어폰 유무를 매번 똑같이. 윈도우 소리 설정의 마이크 효과(잡음 제거 등)는 끄는 편이 좋습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>② 녹음</h2>
+    <div class="row">
+      <button class="rec" id="recBtn">● 녹음 시작</button>
+      <div><div class="meter"><i id="lvl"></i></div><div class="tip" id="recInfo">대기 중</div></div>
+      <label id="fileLbl">녹음 파일 올리기 (wav·mp3·m4a)
+        <input type="file" id="file" accept="audio/*">
+      </label>
+      <label id="capLbl" style="display:none">📱 폰 녹음기로 바로 녹음 (안드로이드)
+        <input type="file" id="fileCap" accept="audio/*" capture>
+      </label>
+    </div>
+    <div id="msg"></div>
+    <p class="tip" id="phoneHow" style="display:none"><b>폰에서 녹음하는 법</b> — 폰 기본 녹음 앱(아이폰: 음성 메모 → 공유 → 파일에 저장 / 갤럭시: 음성 녹음)으로 <b>5초 정도</b> 녹음한 뒤 위의 '녹음 파일 올리기'에서 그 파일을 고르세요. 분석은 이 폰 안에서만 이루어지고 파일은 어디로도 보내지지 않습니다. 녹음 앱의 '잡음 제거'가 있으면 끄세요.</p>
+  </div>
+
+  <div class="card" id="fbCard" style="display:none">
+    <h2>방금 녹음 — 바로 보는 피드백 <span class="tip">(직접 잰 값만 · 기준은 임시값)</span></h2>
+    <div id="fb"></div>
+  </div>
+
+  <div class="card">
+    <h2>③ 내 변동폭과 변화 판정 <span class="tip" id="taskName"></span></h2>
+    <div id="stats"></div>
+  </div>
+
+  <div class="card">
+    <h2>④ 녹음 목록</h2>
+    <div id="list"></div>
+    <p><button id="csv">CSV로 내려받기</button> <span id="bk" style="display:none"><button id="bkCopy">기록 백업 복사</button> <button id="bkRestore">백업 붙여넣어 복원</button></span> <span class="tip" id="csvTip">녹음 원본과 지표는 이 폴더의 takes 안에 있습니다.</span></p>
+    <div id="bkBox" style="display:none"><textarea id="bkText" placeholder="여기에 백업 글을 붙여넣고 '복원 실행'을 누르세요"></textarea> <button id="bkGo">복원 실행</button></div>
+  </div>
+</div>
+
+<script>
+// ===== 설정 =====
+const TASKS = {hold5:"한 음 5초 길게", mpt:"한 음 최대한 길게", phrase:"구절 부르기"};
+// grade: A=직접 측정(의미가 분명) / B=연구 지표(가설·참고, 좋고 나쁨 판정 안 함) / R=참고(마이크 거리 영향)
+// dir: lower=낮을수록 좋음 / higher=높을수록 좋음 / null=방향 판정 안 함
+const METRICS = [
+  {k:"pitch_err_abs", label:"음정 오차(절대값)", unit:"¢", g:"A", dir:"lower", dec:0, needTarget:true, tip:"목표 음에서 얼마나 벗어났나. 100¢ = 반음"},
+  {k:"hold_sd_cents", label:"음 흔들림(곧은 음)", unit:"¢", g:"A", dir:"lower", dec:1, tip:"한 음을 끌 때 음정이 위아래로 흔들리는 폭(표준편차). 비브라토를 넣으면 커집니다", tasks:["hold5","mpt"]},
+  {k:"drift_cents_per_s", label:"음이 올라가는/처지는 정도", unit:"¢/초", g:"A", dir:null, dec:1, tip:"+는 갈수록 높아짐, −는 갈수록 낮아짐", tasks:["hold5","mpt"]},
+  {k:"mpt_s", label:"한 번에 이어진 길이", unit:"초", g:"A", dir:"higher", dec:1, tip:"끊김 없이 소리가 이어진 가장 긴 시간", tasks:["mpt"]},
+  {k:"vib_rate_hz", label:"비브라토 속도", unit:"Hz", g:"A", dir:null, dec:1, tip:"보통 5~7Hz가 자연스럽다고 합니다(참고). 비브라토가 있는 녹음에서만 계산", tasks:["hold5","mpt"]},
+  {k:"vib_extent_cents", label:"비브라토 폭", unit:"¢", g:"A", dir:null, dec:0, tip:"위아래 진동의 크기(최대−최소). 비브라토가 있는 녹음에서만 계산", tasks:["hold5","mpt"]},
+  {k:"cpp_db", label:"소리의 또렷함 CPP", unit:"dB", g:"A", dir:null, dec:1, tip:"높을수록 배음이 또렷(숨 섞임이 적음). 마이크·거리 영향이 큼"},
+  {k:"h1_h2_db", label:"H1−H2", unit:"dB", g:"A", dir:null, dec:1, tip:"첫째·둘째 배음 차이. 숨 섞인 소리일수록 커지는 경향"},
+  {k:"hnr_db", label:"HNR", unit:"dB", g:"B", dir:null, dec:1, tip:"소리 대 잡음 비"},
+  {k:"centroid_hz", label:"밝기 centroid", unit:"Hz", g:"B", dir:null, dec:0, tip:"연구에서 '밝기=교정 신호'는 82쌍에서 약해졌습니다. 좋고 나쁨 판정 안 함"},
+  {k:"alpha_ratio_db", label:"알파비율", unit:"dB", g:"B", dir:null, dec:1, tip:"1–5kHz 대 50–1kHz 에너지"},
+  {k:"breath_noise_db", label:"5–8kHz 공기소리", unit:"dB", g:"B", dir:null, dec:1, tip:"폰·마이크 차이가 큼"},
+  {k:"hf_ratio_db", label:"고역비 2–5k/0–1k", unit:"dB", g:"B", dir:null, dec:1, tip:""},
+  {k:"tilt_db_per_oct", label:"스펙트럼 기울기", unit:"dB/oct", g:"B", dir:null, dec:2, tip:""},
+  {k:"pitch_wobble_cents", label:"음 흔들림(연구 지표)", unit:"¢", g:"B", dir:null, dec:1, tip:"영상 연구에서 쓴 plateau 기반 흔들림"},
+  {k:"level_db", label:"소리 크기(마이크 기준)", unit:"dBFS", g:"R", dir:null, dec:1, tip:"마이크 거리·입력 볼륨이 같을 때만 비교 의미가 있음"},
+];
+const GL = {A:"직접 측정", B:"연구·참고", R:"참고"};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let takes = [];
+
+// ===== 통계 (분석 코드 시작: 노드로 따로 검사하려고 표시) =====
+// ==STATS-START==
+const TCRIT = {1:12.71,2:4.30,3:3.18,4:2.78,5:2.57,6:2.45,7:2.36,8:2.31,9:2.26,10:2.23,11:2.20,12:2.18,15:2.13,20:2.09,30:2.04};
+function tcrit(df){ if(df<1) return NaN; if(TCRIT[df]) return TCRIT[df]; const ks=Object.keys(TCRIT).map(Number).sort((a,b)=>a-b); let r=1.96; for(const k of ks){ if(k<=df) r=TCRIT[k]; } return df>30?1.96:r; }
+function mean(a){ return a.reduce((s,x)=>s+x,0)/a.length; }
+function sd(a){ if(a.length<2) return NaN; const m=mean(a); return Math.sqrt(a.reduce((s,x)=>s+(x-m)*(x-m),0)/(a.length-1)); }
+// 기준 n개로 잰 변동폭 vs 시도 m개의 평균. 한 번 더 녹음했을 때 95%가 들어올 범위 = 평균 ± t·SD·√(1/m+1/n)
+function judge(base, trial){
+  const n=base.length; if(n<3) return null;
+  const mu=mean(base), s=sd(base), m=trial.length;
+  const one = tcrit(n-1)*s*Math.sqrt(1+1/n);               // 녹음 1번 기준 자연 변동폭(±)
+  if(!m) return {n,mu,s,one};
+  const half = tcrit(n-1)*s*Math.sqrt(1/m+1/n);
+  const tm = mean(trial), diff = tm-mu;
+  return {n,m,mu,s,one,half,tm,diff,out:Math.abs(diff)>half, z:s>0?diff/s:NaN};
+}
+// ==STATS-END==
+
+// ===== 브라우저 안 분석(폰 단독 모드용). dsp.js 에서 build.py 가 복사해 넣는다 =====
+//@@DSP-BEGIN
+// 브라우저에서 도는 음성 분석(server.py + analyze.py 의 JavaScript 이식). 입력은 16kHz 모노 Float32Array.
+// 이 파일이 원본이고, build.py 가 index.html 안에 끼워 넣는다. 노드에서도 require 로 시험할 수 있다.
+const VLDSP = (() => {
+  const SR = 16000, NFFT = 2048, HOP = 256, FPS = SR / HOP;
+  const FHOP = 128, FWIN = 1024, FFPS = SR / FHOP;
+
+  // ---------- FFT (radix-2, 제자리) ----------
+  const TW = {};
+  function twiddle(n) {
+    if (TW[n]) return TW[n];
+    const c = new Float64Array(n / 2), s = new Float64Array(n / 2);
+    for (let i = 0; i < n / 2; i++) { c[i] = Math.cos(2 * Math.PI * i / n); s[i] = -Math.sin(2 * Math.PI * i / n); }
+    const rev = new Uint32Array(n); const bits = Math.log2(n);
+    for (let i = 0; i < n; i++) { let r = 0, x = i; for (let b = 0; b < bits; b++) { r = (r << 1) | (x & 1); x >>= 1; } rev[i] = r; }
+    return (TW[n] = { c, s, rev });
+  }
+  function fft(re, im) {
+    const n = re.length, { c, s, rev } = twiddle(n);
+    for (let i = 0; i < n; i++) { const j = rev[i]; if (j > i) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+    for (let len = 2; len <= n; len <<= 1) {
+      const half = len >> 1, step = n / len;
+      for (let i = 0; i < n; i += len) for (let k = 0; k < half; k++) {
+        const wr = c[k * step], wi = s[k * step], a = i + k, b = a + half;
+        const xr = re[b] * wr - im[b] * wi, xi = re[b] * wi + im[b] * wr;
+        re[b] = re[a] - xr; im[b] = im[a] - xi; re[a] += xr; im[a] += xi;
+      }
+    }
+  }
+  const median = a => { if (!a.length) return NaN; const b = Array.from(a).sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const mean = a => { let s = 0; for (const x of a) s += x; return s / a.length; };
+  const std = a => { const m = mean(a); let s = 0; for (const x of a) s += (x - m) * (x - m); return Math.sqrt(s / a.length); }; // numpy 기본(ddof=0)
+  function polyfit1(x, y) { // 1차 최소제곱 → [기울기, 절편]
+    const n = x.length, mx = mean(x), my = mean(y); let sxx = 0, sxy = 0;
+    for (let i = 0; i < n; i++) { sxx += (x[i] - mx) * (x[i] - mx); sxy += (x[i] - mx) * (y[i] - my); }
+    const a = sxx ? sxy / sxx : 0; return [a, my - a * mx];
+  }
+  const rnd = (x, d) => (x == null || !isFinite(x)) ? null : Math.round(x * 10 ** d) / 10 ** d;
+
+  // ---------- 음정 추적: YIN (64ms 창, 125프레임/초) ----------
+  function yinTrack(y) {
+    const n = y.length, nF = 1 + Math.floor(n / FHOP);
+    const tauMax = Math.floor(SR / 70), tauMin = Math.max(2, Math.floor(SR / 1000)), M = FWIN - tauMax;
+    const f0 = new Float64Array(nF).fill(NaN), conf = new Float64Array(nF).fill(0), rmsDb = new Float64Array(nF);
+    const d = new Float64Array(tauMax + 2), cm = new Float64Array(tauMax + 2), fr = new Float64Array(FWIN);
+    for (let t = 0; t < nF; t++) {
+      const st = t * FHOP - FWIN / 2; let e = 0;
+      for (let i = 0; i < FWIN; i++) { const k = st + i; const v = (k >= 0 && k < n) ? y[k] : 0; fr[i] = v; e += v * v; }
+      rmsDb[t] = 20 * Math.log10(Math.sqrt(e / FWIN) + 1e-9);
+      if (rmsDb[t] < -65) continue;
+      let run = 0; cm[0] = 1;
+      for (let tau = 1; tau <= tauMax; tau++) {
+        let s = 0; for (let j = 0; j < M; j++) { const df = fr[j] - fr[j + tau]; s += df * df; }
+        d[tau] = s; run += s; cm[tau] = run > 0 ? s * tau / run : 1;
+      }
+      let best = -1;
+      for (let tau = tauMin; tau <= tauMax; tau++) if (cm[tau] < 0.15) { best = tau; while (best + 1 <= tauMax && cm[best + 1] < cm[best]) best++; break; }
+      if (best < 0) { let mn = 9; for (let tau = tauMin; tau <= tauMax; tau++) if (cm[tau] < mn) { mn = cm[tau]; best = tau; } }
+      conf[t] = 1 - cm[best];
+      if (cm[best] > 0.3 || best <= tauMin || best >= tauMax) continue;
+      const a = cm[best - 1], b = cm[best], c = cm[best + 1], den = a - 2 * b + c;
+      const tp = best + (den !== 0 ? 0.5 * (a - c) / den : 0);
+      f0[t] = SR / tp;
+    }
+    // 소리가 훨씬 작은 프레임 제외(가장 큰 프레임보다 40dB 이상 작으면 무성)
+    let mx = -200; for (const v of rmsDb) if (v > mx) mx = v;
+    const ok = new Uint8Array(nF), cents = new Float64Array(nF).fill(NaN);
+    for (let t = 0; t < nF; t++) if (isFinite(f0[t]) && rmsDb[t] > mx - 40 && f0[t] >= 70 && f0[t] <= 1000) { ok[t] = 1; cents[t] = 1200 * Math.log2(f0[t] / 55); }
+    // 옥타브 튐 제거: 주변 중앙값에서 700¢ 넘게 벗어나면 버림
+    const W = 12, drop = [];
+    for (let t = 0; t < nF; t++) if (ok[t]) {
+      const nb = []; for (let k = Math.max(0, t - W); k <= Math.min(nF - 1, t + W); k++) if (ok[k]) nb.push(cents[k]);
+      if (nb.length >= 5 && Math.abs(cents[t] - median(nb)) > 700) drop.push(t);
+    }
+    for (const t of drop) { ok[t] = 0; cents[t] = NaN; f0[t] = NaN; }
+    // 5프레임 미만 짧은 조각 제거(틈 2프레임까지는 이어진 것으로 본다)
+    for (let t = 0; t < nF;) {
+      if (!ok[t]) { t++; continue; }
+      let a = t, b = t; while (b + 1 < nF && (ok[b + 1] || (b + 2 < nF && ok[b + 2]) || (b + 3 < nF && ok[b + 3]))) b++;
+      let cnt = 0; for (let k = a; k <= b; k++) cnt += ok[k];
+      if (cnt < 6) for (let k = a; k <= b; k++) { ok[k] = 0; cents[k] = NaN; f0[k] = NaN; }
+      t = b + 1;
+    }
+    return { f0, ok, cents, conf, rmsDb };
+  }
+  function longestRun(ok, gap) {
+    let best = null, s = -1, p = -1;
+    for (let k = 0; k < ok.length; k++) if (ok[k]) {
+      if (s < 0) { s = k; p = k; continue; }
+      if (k - p - 1 > gap) { if (!best || p - s > best[1] - best[0]) best = [s, p]; s = k; }
+      p = k;
+    }
+    if (s >= 0 && (!best || p - s > best[1] - best[0])) best = [s, p];
+    return best;
+  }
+  function vibStats(cc) {
+    const none = { vib_present: null, vib_rate_hz: null, vib_extent_cents: null, vib_strength: null };
+    if (cc.length < Math.floor(0.6 * FFPS)) return none;
+    const x = Array.from({ length: cc.length }, (_, i) => i), [a, b] = polyfit1(x, cc);
+    const N = 2048, re = new Float64Array(N), im = new Float64Array(N), L = cc.length; let sd2 = 0; const det = [];
+    for (let i = 0; i < L; i++) { const v = cc[i] - (a * i + b); det.push(v); re[i] = v * (0.5 - 0.5 * Math.cos(2 * Math.PI * i / L)); }
+    fft(re, im);
+    let tot = 0, band = 0, pk = 0, pkf = 0;
+    for (let k = 0; k <= N / 2; k++) {
+      const f = k * FFPS / N, p = re[k] * re[k] + im[k] * im[k];
+      if (f >= 0.5) tot += p;
+      if (f >= 3.5 && f <= 9) { band += p; if (p > pk) { pk = p; pkf = f; } }
+    }
+    const frac = band / (tot + 1e-9), ext = 2 * Math.SQRT2 * std(det), present = frac > 0.35 && ext >= 30;
+    return { vib_present: present, vib_strength: rnd(frac, 2), vib_rate_hz: present ? rnd(pkf, 2) : null, vib_extent_cents: present ? Math.round(ext) : null };
+  }
+
+  // ---------- 스펙트럼(연구 지표) ----------
+  function stftMag(y) { // librosa.stft(center=True, 반사 패딩, 주기 hann)
+    const pad = NFFT / 2, n = y.length, nF = 1 + Math.floor(n / HOP), out = [];
+    const re = new Float64Array(NFFT), im = new Float64Array(NFFT), w = new Float64Array(NFFT);
+    for (let i = 0; i < NFFT; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / NFFT);
+    const at = k => { if (k < 0) k = -k; if (k >= n) k = 2 * (n - 1) - k; return (k >= 0 && k < n) ? y[k] : 0; };
+    for (let t = 0; t < nF; t++) {
+      const st = t * HOP - pad; for (let i = 0; i < NFFT; i++) { re[i] = at(st + i) * w[i]; im[i] = 0; }
+      fft(re, im); const m = new Float32Array(NFFT / 2 + 1); for (let k = 0; k <= NFFT / 2; k++) m[k] = Math.hypot(re[k], im[k]); out.push(m);
+    }
+    return out;
+  }
+  function rmsFrames(y, nF) { // librosa.feature.rms: 0 패딩, 창 없음
+    const pad = NFFT / 2, n = y.length, out = new Float64Array(nF);
+    for (let t = 0; t < nF; t++) { const st = t * HOP - pad; let s = 0; for (let i = 0; i < NFFT; i++) { const k = st + i; if (k >= 0 && k < n) s += y[k] * y[k]; } out[t] = 20 * Math.log10(Math.sqrt(s / NFFT) + 1e-9); }
+    return out;
+  }
+  function timbre(ys) { // analyze.timbre_metrics: cpp_db, hnr_db, hf_ratio_db
+    const n = 1024, h = 256; if (ys.length < n * 2) return {};
+    const w = new Float64Array(n); for (let i = 0; i < n; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (n - 1)); // np.hanning
+    const frames = [], en = [];
+    for (let i = 0; i < ys.length - n; i += h) { const f = new Float64Array(n); let e = 0; for (let k = 0; k < n; k++) { f[k] = ys[i + k] * w[k]; e += f[k] * f[k]; } frames.push(f); en.push(20 * Math.log10(Math.sqrt(e / n) + 1e-9)); }
+    const emax = Math.max(...en), sel = frames.filter((_, i) => en[i] > emax - 30); if (sel.length < 4) return {};
+    const lo = Math.floor(SR / 500), hi = Math.floor(SR / 70), fb = k => k * SR / n;
+    const cpp = [], hnr = [], hf = [];
+    for (const f of sel) {
+      const re = Float64Array.from(f), im = new Float64Array(n); fft(re, im);
+      const P = new Float64Array(n); for (let k = 0; k < n; k++) P[k] = re[k] * re[k] + im[k] * im[k] + 1e-12; // 전체 대칭 스펙트럼
+      const lg = new Float64Array(n), im2 = new Float64Array(n); for (let k = 0; k < n; k++) lg[k] = 10 * Math.log10(P[k]);
+      fft(lg, im2); const c = Array.from(lg.subarray(0, n / 2), v => v / n);   // 실수 대칭 → 역변환 = 정변환/n
+      let pk = lo, mv = -Infinity; for (let k = lo; k < hi; k++) if (c[k] > mv) { mv = c[k]; pk = k; }
+      const x = [], yv = []; for (let k = Math.floor(lo / 2); k < hi; k++) { x.push(k / SR); yv.push(c[k]); }
+      const [a, b] = polyfit1(x, yv); cpp.push(c[pk] - (a * (pk / SR) + b));
+      const pr = Float64Array.from(P), pim = new Float64Array(n); fft(pr, pim);
+      const ac0 = pr[0]; let r = 0; for (let k = lo; k <= hi; k++) r = Math.max(r, pr[k] / ac0);
+      r = Math.min(0.999, Math.max(1e-3, r)); hnr.push(10 * Math.log10(r / (1 - r)));
+      let hs = 0, ls = 0; for (let k = 0; k <= n / 2; k++) { const fq = fb(k); if (fq >= 2000 && fq < 5000) hs += P[k]; if (fq < 1000) ls += P[k]; }
+      hf.push(10 * Math.log10(hs / ls));
+    }
+    return { cpp_db: rnd(median(cpp), 2), hnr_db: rnd(median(hnr), 2), hf_ratio_db: rnd(median(hf), 2) };
+  }
+
+  // ---------- 전체 분석 ----------
+  function analyze(y, targetHz, clipFrac, peak) {
+    if (y.length < SR * 0.8) return { error: "녹음이 너무 짧습니다(0.8초 미만)." };
+    const T = yinTrack(y), nF = T.ok.length;
+    let nOk = 0; for (const v of T.ok) nOk += v;
+    if (nOk < 40) return { error: "음정을 잡을 만큼 또렷한 소리를 못 찾았습니다. 마이크 가까이에서 더 크게, 조용한 곳에서 다시 녹음하세요." };
+    const run = longestRun(T.ok, 6); const [ra, rb] = run;
+    const m = {};
+    // 256 hop 프레임 축(연구 지표용)
+    const S = stftMag(y), nS = S.length, rms = rmsFrames(y, nS);
+    const okS = [], f0S = [];
+    for (let t = 0; t < nS; t++) { const k = Math.min(nF - 1, 2 * t); okS.push(T.ok[k] ? 1 : 0); f0S.push(T.f0[k]); }
+    const v = []; for (let t = 0; t < nS; t++) if (okS[t]) v.push(t);
+    const aS = v[0], bS = v[v.length - 1];
+    m.start = rnd(aS / FPS, 2); m.end = rnd((bS + 1) / FPS, 2); m.dur = rnd(m.end - m.start, 2);
+    m.voiced_frac = rnd(v.length / nS, 3);
+    m.level_db = rnd(median(v.map(t => rms[t])), 1);
+    const bins = NFFT / 2 + 1, df = SR / NFFT, mp = new Float64Array(bins); let cen = 0;
+    for (const t of v) { const s = S[t]; let num = 0, den = 0; for (let k = 0; k < bins; k++) { mp[k] += s[k] * s[k]; num += k * df * s[k]; den += s[k]; } cen += num / (den + 1e-12); }
+    for (let k = 0; k < bins; k++) mp[k] /= v.length; cen /= v.length;
+    m.centroid_hz = Math.round(cen);
+    const band = (lo, hi) => { let s = 0, c = 0; for (let k = 0; k < bins; k++) { const f = k * df; if (f >= lo && f < hi) { s += mp[k]; c++; } } return 10 * Math.log10(s / c + 1e-12); };
+    m.alpha_ratio_db = rnd(band(1000, 5000) - band(50, 1000), 2);
+    m.breath_noise_db = rnd(band(5000, 8000) - band(50, 5000), 2);
+    const lx = [], ly = []; for (let k = 0; k < bins; k++) { const f = k * df; if (f >= 200 && f <= 6000) { lx.push(Math.log2(f)); ly.push(10 * Math.log10(mp[k] + 1e-12)); } }
+    m.tilt_db_per_oct = rnd(polyfit1(lx, ly)[0], 2);
+    const h12 = [], stepv = Math.max(1, Math.floor(v.length / 400));
+    for (let i = 0; i < v.length; i += stepv) {
+      const t = v[i], f = f0S[t], s = S[t], i1 = Math.round(f / df), i2 = Math.round(2 * f / df), w = Math.max(1, Math.floor(0.04 * f / df));
+      let a1 = 0, a2 = 0; for (let k = Math.max(0, i1 - w); k <= Math.min(bins - 1, i1 + w); k++) a1 = Math.max(a1, s[k]);
+      for (let k = Math.max(0, i2 - w); k <= Math.min(bins - 1, i2 + w); k++) a2 = Math.max(a2, s[k]);
+      h12.push(20 * Math.log10((a1 + 1e-9) / (a2 + 1e-9)));
+    }
+    m.h1_h2_db = rnd(median(h12), 2);
+    Object.assign(m, timbre(y.subarray(Math.floor(m.start * SR), Math.min(y.length, Math.floor(m.end * SR)))));
+    // 앱 지표 (촘촘한 추적)
+    m.mpt_s = rnd((rb - ra + 1) / FFPS, 2);
+    const edge = Math.floor(0.25 * FFPS), ca = ra + edge, cb = rb - edge; let holdHz;
+    if (cb - ca >= Math.floor(0.5 * FFPS)) {
+      const idx = []; for (let k = ca; k <= cb; k++) if (T.ok[k]) idx.push(k);
+      const cc = idx.map(k => T.cents[k]), tt = idx.map(k => k / FFPS);
+      m.hold_sd_cents = rnd(std(cc), 1); m.drift_cents_per_s = rnd(polyfit1(tt, cc)[0], 1);
+      Object.assign(m, vibStats(cc)); holdHz = median(idx.map(k => T.f0[k]));
+    } else { m.hold_sd_cents = null; m.drift_cents_per_s = null; Object.assign(m, vibStats([])); holdHz = median(v.map(t => f0S[t])); }
+    m.hold_hz = rnd(holdHz, 1); m.f0_median_hz = m.hold_hz;
+    if (targetHz) {
+      const err = 1200 * Math.log2(holdHz / targetHz), off = Math.abs(err) > 600, ef = ((((err + 600) % 1200) + 1200) % 1200) - 600;
+      m.pitch_err_cents = rnd(ef, 1); m.pitch_err_abs = rnd(Math.abs(ef), 1); m.octave_off = off;
+    }
+    // 녹음 품질
+    const lv = median(v.map(t => rms[t])), quiet = [];
+    for (let t = 0; t < nS; t++) if ((t < v[0] - 8 || t > v[v.length - 1] + 8) && rms[t] < lv - 12) quiet.push(rms[t]);
+    const nf = quiet.length >= Math.floor(0.3 * FPS) ? median(quiet) : null;
+    const q = { clip_frac: rnd(clipFrac || 0, 5), peak: rnd(peak || 0, 3), noise_floor_db: nf == null ? null : rnd(nf, 1), snr_db: nf == null ? null : rnd(lv - nf, 1), voiced_sec: rnd(nOk / FFPS, 2), total_sec: rnd(y.length / SR, 2) };
+    return { metrics: m, quality: q };
+  }
+  return { analyze, yinTrack, SR };
+})();
+if (typeof module !== "undefined") module.exports = VLDSP;
+//@@DSP-END
+
+// ===== 저장·분석 백엔드: 서버(PC, 파이썬 분석) 또는 폰 단독(브라우저 분석, 이 기기에만 저장) =====
+async function api(path, opt){ const r = await fetch(path, opt); const j = await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||("서버 오류 "+r.status)); return j; }
+const LSKEY = "vl_takes_v1"; let memTakes = [], lsBroken = false; const memAudio = {};
+function lsLoad(){ try{ const v = JSON.parse(localStorage.getItem(LSKEY)||"[]"); lsBroken=false; return Array.isArray(v)?v:[]; }catch(e){ lsBroken=true; return memTakes; } }
+function lsSave(){ memTakes = takes; try{ localStorage.setItem(LSKEY, JSON.stringify(takes)); lsBroken=false; }catch(e){ lsBroken=true; } updateModeBanner(); }
+async function toMono16k(mono, sr){
+  let clip=0, peak=0; for(let i=0;i<mono.length;i++){ const a=Math.abs(mono[i]); if(a>peak) peak=a; if(a>=0.99) clip++; }
+  const clipFrac = clip/Math.max(1,mono.length);
+  if(sr===16000) return {y:mono, clipFrac, peak};
+  const n = Math.round(mono.length*16000/sr), oc = new OfflineAudioContext(1,n,16000), buf = oc.createBuffer(1,mono.length,sr);
+  buf.copyToChannel(mono,0); const src = oc.createBufferSource(); src.buffer = buf; src.connect(oc.destination); src.start();
+  const out = await oc.startRendering(); return {y:out.getChannelData(0), clipFrac, peak};
+}
+const nextTick = () => new Promise(r=>setTimeout(r,40));
+const Backend = {
+  mode:"server",
+  async init(){
+    try{ const r = await fetch("/api/takes",{cache:"no-store"}); if((r.headers.get("content-type")||"").includes("json") && r.ok){ this.mode="server"; takes = await r.json(); return; } }catch(e){}
+    this.mode="local"; takes = lsLoad(); memTakes = takes;
+  },
+  async add(mono, sr, p){   // p: {task, group, target_label, target_hz, memo}
+    if(this.mode==="server"){ const q=new URLSearchParams({task:p.task,group:p.group,target_label:p.target_label,memo:p.memo}); if(p.target_hz) q.set("target_hz",p.target_hz);
+      return await api("/api/take?"+q,{method:"POST",body:encodeWav(mono,sr)}); }
+    const {y, clipFrac, peak} = await toMono16k(mono, sr); await nextTick();
+    const r = VLDSP.analyze(y, p.target_hz||null, clipFrac, peak); if(r.error) throw new Error(r.error);
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(16).padStart(2,"0")).join("");
+    const d = new Date(), z = n=>String(n).padStart(2,"0");
+    const item = {id, time:`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`,
+      task:p.task, group:p.group, target_label:p.target_label, target_hz:p.target_hz||null, memo:(p.memo||"").slice(0,200), include:true, engine:"js", ...r};
+    try{ memAudio[id] = URL.createObjectURL(encodeWav(mono, sr)); }catch(e){}
+    takes.push(item); lsSave(); return item;
+  },
+  async update(id, f){
+    const t = takes.find(x=>x.id===id); if(!t) return;
+    if(this.mode==="server"){ const q=new URLSearchParams({id}); if("group" in f) q.set("group",f.group); if("include" in f) q.set("include",f.include?1:0); await api("/api/update?"+q,{method:"POST"}); }
+    Object.assign(t,f); if(this.mode==="local") lsSave();
+  },
+  async remove(id){
+    if(this.mode==="server") await api("/api/take?id="+id,{method:"DELETE"});
+    takes = takes.filter(t=>t.id!==id); if(this.mode==="local") lsSave();
+  },
+  audioSrc(t){ return this.mode==="server" ? `/audio/${t.id}.wav` : (memAudio[t.id]||null); }
+};
+function updateModeBanner(){
+  const m = $("mode"); m.style.display="";
+  if(Backend.mode==="server"){ m.innerHTML = "💻 <b>PC 서버 모드</b> — 영상 연구와 같은 파이썬 분석을 씁니다. 녹음은 이 PC의 takes 폴더에 저장됩니다."; return; }
+  m.innerHTML = "📱 <b>폰 단독 모드</b> — 분석은 이 기기의 브라우저 안에서만 돌고, 기록(지표 숫자)은 이 브라우저에만 저장됩니다. 오디오는 어디로도 전송되지 않습니다. "
+    + "음정 추적이 PC 서버 모드와 다른 방식(YIN)이라 <b>PC 기록과 같은 기준선에 섞어 쓰지 마세요.</b> "
+    + (lsBroken ? "<br><b style='color:#b91c1c'>⚠ 이 화면에서는 기록 저장이 막혀 있습니다. 새로고침하면 사라집니다. 아래 '기록 백업 복사'로 그때그때 옮겨 두세요.</b>" : "");
+  $("bk").style.display=""; $("csvTip").textContent="폰에서는 녹음 원본이 새로고침하면 사라집니다(지표 숫자는 남음).";
+  $("phoneHow").style.display=""; $("capLbl").style.display="";
+}
+async function loadTakes(){ await Backend.init(); updateModeBanner(); render(); }
+
+// ===== 목표 음 =====
+function noteToHz(s){
+  const m = /^\s*([A-Ga-g])([#b♯♭]?)(-?\d)\s*$/.exec(s||""); if(!m) return null;
+  const base = {C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1].toUpperCase()];
+  const acc = (m[2]==="#"||m[2]==="♯")?1:(m[2]==="b"||m[2]==="♭")?-1:0;
+  const midi = 12*(parseInt(m[3])+1)+base+acc; return 440*Math.pow(2,(midi-69)/12);
+}
+$("refTone").onclick = () => {
+  const hz = noteToHz($("target").value); if(!hz){ say("목표 음을 A3, C4 같은 형식으로 먼저 적어 주세요.","warn"); return; }
+  const c = new AudioContext(), o = c.createOscillator(), g = c.createGain();
+  o.frequency.value = hz; o.connect(g); g.connect(c.destination);
+  g.gain.setValueAtTime(0,c.currentTime); g.gain.linearRampToValueAtTime(.2,c.currentTime+.05); g.gain.linearRampToValueAtTime(0,c.currentTime+2);
+  o.start(); o.stop(c.currentTime+2.05); o.onended=()=>c.close();
+};
+function say(t, cls){ $("msg").innerHTML = t ? `<div class="warn ${cls==="err"?"err":cls==="ok"?"ok":""}">${t}</div>` : ""; }
+
+// ===== 녹음 =====
+let rec = null;
+function encodeWav(f32, sr){
+  const b = new ArrayBuffer(44+f32.length*2), v = new DataView(b);
+  const w = (o,s)=>{ for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i)); };
+  w(0,"RIFF"); v.setUint32(4,36+f32.length*2,true); w(8,"WAVEfmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true);
+  v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,f32.length*2,true);
+  for(let i=0;i<f32.length;i++){ const s=Math.max(-1,Math.min(1,f32[i])); v.setInt16(44+i*2, s<0?s*0x8000:s*0x7fff, true); }
+  return new Blob([b],{type:"audio/wav"});
+}
+$("recBtn").onclick = async () => {
+  if(rec){ stopRec(); return; }
+  let ctx = null;
+  try{
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("이 화면에서는 마이크를 쓸 수 없습니다");
+    // 아이폰 사파리: 오디오 장치는 터치한 바로 그 순간(await 이전)에 만들어야 소리가 들어옴
+    ctx = new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.resume) ctx.resume().catch(()=>{});   // 터치 직후 호출(기다리지 않음)
+    const stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}});
+    if(ctx.state!=="running") await Promise.race([ctx.resume(), new Promise(r=>setTimeout(r,1500))]);   // 허용 뒤 한 번 더
+    try{ if(navigator.wakeLock) wakeLock = await navigator.wakeLock.request("screen"); }catch(_){}
+    const src = ctx.createMediaStreamSource(stream), proc = ctx.createScriptProcessor(4096,1,1);
+    const chunks = []; let peak = 0, t0 = performance.now(), clipped = false;
+    proc.onaudioprocess = e => {
+      const d = e.inputBuffer.getChannelData(0); chunks.push(new Float32Array(d));
+      let p = 0; for(let i=0;i<d.length;i++){ const a=Math.abs(d[i]); if(a>p) p=a; }
+      peak = Math.max(peak,p); const bar=$("lvl"); bar.style.width=Math.min(100,p*140)+"%"; bar.className = p>=.98?"hot":"";
+      if(p>=.98) clipped = true;
+    };
+    src.connect(proc); proc.connect(ctx.destination);
+    const timer = setInterval(()=>{ const s=(performance.now()-t0)/1000; $("recInfo").textContent = `녹음 중 ${s.toFixed(1)}초`+(clipped?" · 소리가 너무 큼(마이크를 멀리)":""); if(s>60) stopRec(); },100);
+    rec = {stream,ctx,src,proc,chunks,timer,sr:ctx.sampleRate};
+    $("recBtn").textContent = "■ 녹음 끝내기"; $("recBtn").classList.add("on"); say("");
+  }catch(e){ if(ctx) try{ ctx.close(); }catch(_){}
+    say("이 화면에서는 마이크로 바로 녹음할 수 없습니다("+esc(e.message||e.name)+"). 브라우저의 마이크 허용을 확인하거나, 폰 녹음 앱으로 녹음한 뒤 아래 '녹음 파일 올리기'를 쓰세요.","err"); }
+};
+let wakeLock = null;
+async function stopRec(){
+  const r = rec; rec = null; clearInterval(r.timer);
+  try{ if(wakeLock){ await wakeLock.release(); wakeLock = null; } }catch(_){}
+  r.proc.disconnect(); r.src.disconnect(); r.stream.getTracks().forEach(t=>t.stop()); await r.ctx.close();
+  $("recBtn").textContent = "● 녹음 시작"; $("recBtn").classList.remove("on"); $("lvl").style.width="0";
+  const n = r.chunks.reduce((s,c)=>s+c.length,0), all = new Float32Array(n); let o=0; for(const c of r.chunks){ all.set(c,o); o+=c.length; }
+  await upload(all, r.sr);
+}
+async function onFile(e){
+  const f = e.target.files[0]; if(!f) return; e.target.value = "";
+  say(""); $("recInfo").textContent = "파일 읽는 중…";
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)(); let buf;
+    try{ buf = await ctx.decodeAudioData(await f.arrayBuffer()); }finally{ ctx.close&&ctx.close(); }
+    const ch = buf.numberOfChannels, n = buf.length, mono = new Float32Array(n);
+    for(let c=0;c<ch;c++){ const d=buf.getChannelData(c); for(let i=0;i<n;i++) mono[i]+=d[i]/ch; }
+    if(n/buf.sampleRate>60){ $("recInfo").textContent="대기 중"; say("60초가 넘는 파일입니다. 한 음/한 구절만 5~20초로 녹음해 올려 주세요.","err"); return; }
+    await upload(mono, buf.sampleRate, f.name);
+  }catch(err){ $("recInfo").textContent="대기 중"; say("파일을 읽지 못했습니다("+esc(err.message||err.name)+"). wav·mp3·m4a 파일인지 확인하세요. 아이폰 음성 메모는 '파일에 저장'한 뒤 고르세요.","err"); }
+}
+$("file").onchange = onFile; $("fileCap").onchange = onFile;
+async function upload(mono, sr, fname){
+  $("recInfo").textContent = "분석 중… (폰에서는 10~30초 걸릴 수 있습니다)"; say("");
+  await nextTick();
+  const hz = noteToHz($("target").value);
+  const p = {task:$("task").value, group:document.querySelector("input[name=grp]:checked").value, target_label:$("target").value.trim(), target_hz:hz, memo:($("memo").value||fname||"")};
+  try{
+    const t = await Backend.add(mono, sr, p);
+    $("recInfo").textContent = "대기 중"; lastId = t.id; render(); showFb(t);
+    window.scrollTo({top:$("fbCard").offsetTop-10,behavior:"smooth"});
+  }catch(e){ $("recInfo").textContent = "대기 중"; say(esc(e.message),"err"); }
+}
+
+// ===== 피드백 (직접 잰 값만, 임시 기준) =====
+let lastId = null;
+function showFb(t){
+  const m = t.metrics, q = t.quality, items = [];
+  const add = (lvl, title, body) => items.push({lvl,title,body});
+  if(q.clip_frac>0.001) add("bad","녹음이 찌그러짐",`소리가 너무 커서 ${(q.clip_frac*100).toFixed(2)}%가 잘렸습니다. 마이크를 더 멀리하거나 입력 볼륨을 낮춰 다시 녹음하세요. (잘린 녹음은 지표가 틀어집니다)`);
+  if(q.snr_db==null) add("neu","배경 소리를 못 쟀음","소리 내기 전·후 조용한 구간이 0.3초 이상 있어야 배경 소리를 잴 수 있습니다. 녹음을 시작하고 한 박자 쉬었다가 소리 내 보세요.");
+  else if(q.snr_db<20) add("warn","주변 소리가 큼",`목소리와 배경 소리 차이가 ${q.snr_db}dB입니다. 20dB 이상(조용한 방)이 좋습니다.`);
+  if(m.pitch_err_cents!=null){
+    const e = m.pitch_err_cents, a = Math.abs(e), dir = e>0?"높게":"낮게";
+    if(m.octave_off) add("warn","옥타브가 다름","목표 음과 한 옥타브 이상 차이 나는 높이로 불렀습니다. 가장 가까운 같은 이름의 음 기준으로 오차를 계산했습니다.");
+    if(a<=25) add("good","음정 맞음",`목표 음에서 ${a.toFixed(0)}¢ ${e>=0?"높음":"낮음"} (±25¢ 이내).`);
+    else if(a<=50) add("warn","음정 약간 벗어남",`목표보다 ${a.toFixed(0)}¢ ${dir} 불렀습니다. 소리 내기 전에 기준음을 한 번 속으로 듣고(▶ 기준음 듣기) 그 높이에서 시작해 보세요.`);
+    else add("bad","음정이 크게 벗어남",`목표보다 ${a.toFixed(0)}¢ ${dir} 불렀습니다(100¢=반음). 기준음을 들으며 따라 내거나, 쉬운 음부터 맞춰 보세요.`);
+  }
+  if(m.hold_sd_cents!=null && (t.task==="hold5"||t.task==="mpt")){
+    const sdv = m.hold_sd_cents, vib = !!m.vib_present;
+    if(vib) add("neu","비브라토가 들어감",`음 흔들림 ${sdv}¢는 비브라토가 포함된 값입니다. 속도 ${m.vib_rate_hz}Hz · 폭 ${m.vib_extent_cents}¢${m.vib_rate_hz<4.5?" (느린 편)":m.vib_rate_hz>7.5?" (빠른 편)":" (보통 범위)"}. 곧은 음을 원하면 소리를 가만히 두고 호흡만 일정하게 보내 보세요.`);
+    else if(sdv<=15) add("good","음이 안정적",`곧은 음의 흔들림 ${sdv}¢ (15¢ 이하).`);
+    else if(sdv<=30) add("warn","음이 약간 흔들림",`흔들림 ${sdv}¢. 숨을 일정한 세기로 보내고 어깨·목 힘을 빼면 줄어드는 경우가 많습니다. 아래 변동폭으로 '진짜 줄었는지' 확인하세요.`);
+    else add("bad","음이 많이 흔들림",`흔들림 ${sdv}¢ (30¢ 초과). 숨이 불규칙하거나 음을 찾지 못하는 중일 수 있습니다. 더 편한 높이에서 먼저 연습해 보세요.`);
+    if(m.drift_cents_per_s!=null && Math.abs(m.drift_cents_per_s)>=8)
+      add("warn", m.drift_cents_per_s<0?"갈수록 음이 처짐":"갈수록 음이 올라감", `초당 ${Math.abs(m.drift_cents_per_s).toFixed(0)}¢씩 ${m.drift_cents_per_s<0?"내려갑니다. 숨이 줄면서 처지는 전형적인 모양입니다. 끝까지 같은 세기의 숨으로 보내 보세요.":"올라갑니다. 점점 힘이 들어가며 음이 조여지고 있지 않은지 확인하세요."}`);
+  }
+  if(t.task==="mpt") add("neu","한 번에 낸 길이",`${m.mpt_s}초 (성인 평균은 대략 15~25초 정도라고 알려져 있어요. 참고용). 같은 방식으로 반복했을 때 늘어나는지를 보세요.`);
+  if(!items.length) add("neu","특별한 문제 없음","이 과제에서 바로 말해 줄 수 있는 직접 측정 문제가 없습니다. 아래 변동폭 표로 이전 녹음과 비교하세요.");
+  const ic = {good:"✅",warn:"⚠️",bad:"❗",neu:"ℹ️"};
+  const kp = [["음정 오차", m.pitch_err_cents!=null?(m.pitch_err_cents>0?"+":"")+m.pitch_err_cents+"¢":"—"],["음 흔들림",m.hold_sd_cents!=null?m.hold_sd_cents+"¢":"—"],
+              ["이어진 길이",m.mpt_s+"초"],["또렷함 CPP",m.cpp_db!=null?m.cpp_db+" dB":"—"],["녹음 품질",q.snr_db==null?"SNR —":`SNR ${q.snr_db}dB`]];
+  $("fb").innerHTML = `<div class="kpi">${kp.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join("")}</div>
+    <ul class="fb" style="padding-left:20px;margin:6px 0">${items.map(i=>`<li>${ic[i.lvl]} <span class="tag">${esc(i.title)}</span> — ${i.body}</li>`).join("")}</ul>
+    <p class="tip">※ 판정 기준(±25¢, 15¢, 30¢ 등)은 이 도구가 임시로 정한 값이라 정답이 아닙니다. 내 변동폭(③)이 쌓이면 그것이 더 믿을 만한 기준입니다. 밝기·공기소리 같은 연구 지표는 아직 좋고 나쁨을 말해 주지 않습니다.</p>`;
+  $("fbCard").style.display = "";
+}
+
+// ===== 변동폭 · 판정 =====
+function vals(set, k){ return set.map(t=>t.metrics[k]).filter(x=>x!=null && isFinite(x)); }
+function fmt(x, dec){ return x==null||!isFinite(x) ? "—" : Number(x).toFixed(dec); }
+function renderStats(){
+  const task = $("task").value; $("taskName").textContent = "— 과제: "+TASKS[task];
+  const pool = takes.filter(t=>t.task===task && t.include!==false && (!$("target").value.trim() || t.target_label===$("target").value.trim() || !t.target_label));
+  const base = pool.filter(t=>t.group==="base"), trial = pool.filter(t=>t.group==="trial");
+  let h = `<div class="kpi"><div><small>기준 녹음</small><b>${base.length}회</b></div><div><small>시도 녹음</small><b>${trial.length}회</b></div></div>`;
+  if(base.length<3){
+    h += `<div class="warn">기준 녹음이 ${base.length}회입니다. <b>최소 3회, 권장 5~10회</b>가 쌓여야 변동폭이 나옵니다. 같은 과제를 같은 조건으로 더 녹음하세요.</div>`;
+    $("stats").innerHTML = h; return;
+  }
+  if(base.length<5) h += `<div class="warn">기준이 ${base.length}회라 변동폭 추정이 거칩니다(구간이 넓게 잡힘). 5회 이상 권장.</div>`;
+  const rows = []; let nOut=0, nEval=0;
+  for(const M of METRICS){
+    if(M.tasks && !M.tasks.includes(task)) continue;
+    if(M.needTarget && !base.some(t=>t.metrics[M.k]!=null)) continue;
+    const b = vals(base,M.k); if(b.length<3) continue;
+    const tr = vals(trial,M.k), J = judge(b,tr); if(!J) continue;
+    let verdict = `<span class="v-no">시도 없음</span>`;
+    if(J.m){
+      nEval++; if(J.out) nOut++;
+      if(!J.out) verdict = `<span class="v-no">▬ 변화 작음</span>`;
+      else{
+        const up = J.diff>0; let cls="v-neu", txt = up?"▲ 높아짐":"▼ 낮아짐";
+        if(M.dir){ const good = (M.dir==="lower")!==up; cls = good?"v-good":"v-bad"; txt += good?" · 좋아짐":" · 나빠짐"; }
+        verdict = `<span class="${cls}">${txt}</span>`;
+      }
+      verdict += `<div class="tip">${J.diff>0?"+":""}${fmt(J.diff,M.dec)} ${M.unit} (SD의 ${fmt(J.z,1)}배)</div>`;
+    }
+    // 스트립
+    const half = J.m ? J.half : J.one;
+    const all = [...b, ...tr, J.mu-half, J.mu+half]; let lo=Math.min(...all), hi=Math.max(...all); const pad=(hi-lo)*.06||1; lo-=pad; hi+=pad;
+    const pos = x => ((x-lo)/(hi-lo)*100).toFixed(2)+"%";
+    const strip = `<div class="strip" title="회색=기준 녹음, 주황=시도, 파란 띠=변화 없다고 볼 범위"><div class="ax"></div><div class="band" style="left:${pos(J.mu-half)};width:${((2*half)/(hi-lo)*100).toFixed(2)}%"></div><div class="mean" style="left:${pos(J.mu)}"></div>`
+      + b.map(x=>`<div class="d" style="left:${pos(x)}"></div>`).join("") + tr.map(x=>`<div class="d t" style="left:${pos(x)}"></div>`).join("") + (J.m?`<div class="tm" style="left:${pos(J.tm)}"></div>`:"") + `</div>`;
+    rows.push(`<div class="mrow" title="${esc(M.tip)}"><div class="mname">${esc(M.label)}<span class="badge b${M.g}">${GL[M.g]}</span></div>
+      <div class="mnum"><span>기준 평균 <b>${fmt(J.mu,M.dec)}</b> <small>${M.unit}</small></span><span>흔들림 SD <b>${fmt(J.s,M.dec+(M.dec<1?1:0))}</b></span><span>자연 변동폭 <b>±${fmt(J.one,M.dec)}</b></span></div>
+      <div class="mstrip">${strip}</div><div class="mver">${verdict}</div></div>`);
+  }
+  h += `<div class="mlist">${rows.join("")}</div>
+  <p class="legend"><span><i class="dotg"></i>기준 녹음</span><span><i class="dotr"></i>시도 녹음</span><span>▼ 주황 삼각형 = 시도 평균</span><span style="color:#1d4ed8">▮ 파란 띠 = 이 안이면 '변화 없음'(95%)</span></p>`;
+  if(nEval){
+    const exp = (0.05*nEval).toFixed(1);
+    h += `<div class="warn ${nOut>=Math.max(3,nEval*0.4)?"ok":""}"><b>벗어난 지표 ${nOut} / ${nEval}개</b> — 아무것도 안 바꿔도 우연히 약 ${exp}개는 벗어납니다. 한두 개만 벗어나면 우연일 수 있고, <b>같은 뜻의 지표 여러 개가 같은 방향</b>이거나 <b>시도를 다시 녹음해도 똑같이 벗어날 때</b> 믿을 만합니다. 좋아짐·나빠짐 글자는 직접 측정(음정 오차·곧은 음 흔들림·이어진 길이)에만 붙습니다.</div>`;
+  } else h += `<p class="tip">이제 위 ①에서 '시도' 묶음을 고르고 녹음하면 이 표에 판정이 나옵니다.</p>`;
+  $("stats").innerHTML = h;
+}
+
+// ===== 목록 =====
+function renderList(){
+  if(!takes.length){ $("list").innerHTML = `<p class="tip">아직 녹음이 없습니다.</p>`; return; }
+  const cards = takes.slice().reverse().map(t=>{ const m=t.metrics;
+    return `<div class="take ${t.group==="trial"?"tr":""}">
+    <div class="t1"><label class="chk"><input type="checkbox" ${t.include!==false?"checked":""} data-inc="${t.id}"> 통계에 포함</label>
+      <select data-grp="${t.id}"><option value="base" ${t.group==="base"?"selected":""}>기준</option><option value="trial" ${t.group==="trial"?"selected":""}>시도</option></select></div>
+    <div class="t2"><span class="tip">${esc(t.time.slice(5,16))} · ${esc(TASKS[t.task]||t.task)}${t.target_label?` · ${esc(t.target_label)}`:""}${t.memo?` · ${esc(t.memo)}`:""}</span></div>
+    <div class="t3"><span>음정오차 <b>${m.pitch_err_cents!=null?(m.pitch_err_cents>0?"+":"")+m.pitch_err_cents+"¢":"—"}</b></span><span>흔들림 <b>${m.hold_sd_cents!=null?m.hold_sd_cents+"¢":"—"}</b></span><span>길이 <b>${m.mpt_s}초</b></span><span>또렷함 <b>${m.cpp_db!=null?m.cpp_db:"—"}</b></span></div>
+    <div class="t4">${Backend.audioSrc(t)?`<audio controls preload="none" src="${Backend.audioSrc(t)}"></audio>`:`<span class="tip">원본 없음</span>`}
+      <button data-fb="${t.id}">피드백</button> <button data-del="${t.id}">삭제</button></div></div>`; }).join("");
+  const rows = "";
+  $("list").innerHTML = cards;
+  $("list").querySelectorAll("[data-inc]").forEach(e=>e.onchange=async()=>{ await Backend.update(e.dataset.inc,{include:e.checked}); renderStats(); });
+  $("list").querySelectorAll("[data-grp]").forEach(e=>e.onchange=async()=>{ await Backend.update(e.dataset.grp,{group:e.value}); renderStats(); });
+  $("list").querySelectorAll("[data-fb]").forEach(e=>e.onclick=()=>{ showFb(takes.find(t=>t.id===e.dataset.fb)); window.scrollTo({top:$("fbCard").offsetTop-10,behavior:"smooth"}); });
+  $("list").querySelectorAll("[data-del]").forEach(e=>e.onclick=async()=>{ if(e.dataset.sure!=="1"){ e.dataset.sure="1"; e.textContent="정말 삭제?"; setTimeout(()=>{ e.dataset.sure=""; e.textContent="삭제"; },3000); return; } await Backend.remove(e.dataset.del); render(); });
+}
+function render(){ renderStats(); renderList(); }
+function csvText(){
+  const keys = []; takes.forEach(t=>Object.keys(t.metrics||{}).forEach(k=>{ if(!keys.includes(k)) keys.push(k); }));
+  const rows = [["id","time","task","group","target","memo",...keys,"clip_frac","snr_db"]];
+  takes.forEach(t=>rows.push([t.id,t.time,t.task,t.group,t.target_label,t.memo,...keys.map(k=>t.metrics[k]??""),t.quality?.clip_frac??"",t.quality?.snr_db??""]));
+  return rows.map(r=>r.map(v=>/[",\n]/.test(String(v))?`"${String(v).replace(/"/g,'""')}"`:v).join(",")).join("\n");
+}
+async function copyText(txt){ try{ await navigator.clipboard.writeText(txt); return true; }catch(e){ return false; } }
+$("csv").onclick = async () => {
+  if(Backend.mode==="server"){ location.href = "/api/export.csv"; return; }
+  const txt = csvText(); $("bkBox").style.display=""; $("bkText").value = txt; $("bkGo").style.display="none";
+  say((await copyText(txt)) ? "CSV를 클립보드에 복사했습니다. 메모·메일 등에 붙여넣으세요." : "아래 글상자의 CSV를 직접 선택해 복사하세요.","ok");
+};
+$("bkCopy").onclick = async () => {
+  const txt = JSON.stringify({v:1, takes}); $("bkBox").style.display=""; $("bkText").value = txt; $("bkGo").style.display="none";
+  say((await copyText(txt)) ? "기록 백업을 클립보드에 복사했습니다. 메모 앱 등에 붙여넣어 보관하세요." : "아래 글상자의 글을 직접 선택해 복사하세요.","ok");
+};
+$("bkRestore").onclick = () => { $("bkBox").style.display=""; $("bkText").value=""; $("bkGo").style.display=""; $("bkText").focus(); };
+$("bkGo").onclick = () => {
+  try{ const j = JSON.parse($("bkText").value); if(!j || !Array.isArray(j.takes)) throw new Error("형식이 다릅니다");
+    const have = new Set(takes.map(t=>t.id)); let add=0; for(const t of j.takes) if(t && t.id && t.metrics && !have.has(t.id)){ takes.push(t); add++; }
+    lsSave(); render(); say(`${add}개를 복원했습니다(이미 있는 것은 건너뜀).`,"ok"); $("bkBox").style.display="none";
+  }catch(e){ say("복원하지 못했습니다: "+esc(e.message),"err"); }
+};
+// 설정 기억
+for(const id of ["task","target","memo"]){
+  try{ const v=localStorage.getItem("vl_"+id); if(v!=null) $(id).value=v; }catch(e){}
+  $(id).addEventListener("change",()=>{ try{ localStorage.setItem("vl_"+id,$(id).value); }catch(e){} render(); });
+}
+loadTakes().then(()=>{
+  // 확인용 훅: #fb = 가장 최근 녹음의 피드백 보기 / #autorec = 3초 자동 녹음(가상 마이크 시험용)
+  if(location.hash==="#fb" && takes.length) showFb(takes[takes.length-1]);
+  if(location.hash==="#autorec"){ setTimeout(()=>$("recBtn").click(),500); setTimeout(()=>$("recBtn").click(),3800); }
+}).catch(e=>say("시작하지 못했습니다: "+esc(e.message),"err"));
+</script>
+</body>
+</html>
