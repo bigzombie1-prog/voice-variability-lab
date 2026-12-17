@@ -32,6 +32,17 @@ button:disabled{opacity:.5;cursor:default}
 .meter i.hot{background:#dc2626}
 .tip{font-size:13px;color:var(--mut)}
 .guide{background:#fff8ec;border-color:#f0d9b0}
+#diag h3{font-size:15px;margin:16px 0 6px}
+#diag canvas{width:100%;height:210px;display:block;border:1px solid var(--line);border-radius:10px;background:#fcfbf8}
+.iss{border:1px solid var(--line);border-left-width:5px;border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}
+.iss.bad{border-left-color:#dc2626}.iss.warn{border-left-color:#d97706}.iss.neu{border-left-color:#2563eb}
+.iss b.tt{font-size:15.5px}.iss p{margin:6px 0}.iss .lb{display:inline-block;font-size:12px;font-weight:700;color:var(--mut);margin-right:6px}
+.iss ul{margin:4px 0 4px 18px;padding:0}.iss li{margin:3px 0}
+.iss details>summary{cursor:pointer;font-weight:700}
+.good-li{color:#166534}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}.cmp td,.cmp th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+.cmp td:nth-child(n+2),.cmp th:nth-child(n+2){white-space:nowrap;padding-left:8px}
+.cmp .up{color:#15803d;font-weight:700}.cmp .dn{color:#b91c1c;font-weight:700}.cmp .eq{color:var(--mut)}
 .guide summary{cursor:pointer;font-size:16px}
 .steps{margin:6px 0 8px;padding-left:0;list-style:none}
 .steps li{margin:0 0 8px;padding:8px 10px;background:#fff;border:1px solid #f0d9b0;border-radius:8px;line-height:1.55}
@@ -116,7 +127,7 @@ textarea{width:100%;min-height:90px;font:12px/1.4 monospace;border:1px solid var
 
   <details class="card guide" open>
     <summary><b>처음이라면 — 이걸로 뭘 하나요? (눌러서 접기)</b></summary>
-    <p style="margin:10px 0 6px"><b>한 줄 요약:</b> 같은 소리를 몇 번 녹음해서 "내 목소리는 원래 이만큼 흔들린다"를 먼저 알아 두고, 연습한 뒤에 그 폭보다 <b>더 나아졌는지</b> 확인합니다. 노래를 듣고 평가해 주는 도구가 아니라, <b>한 음을 얼마나 정확하고 안정적으로 내는지</b> 재는 도구입니다.</p>
+    <p style="margin:10px 0 6px"><b>한 줄 요약:</b> 같은 소리를 몇 번 녹음해서 "내 목소리는 원래 이만큼 흔들린다"를 먼저 알아 두고, 연습한 뒤에 그 폭보다 <b>더 나아졌는지</b> 확인합니다. 한 음을 얼마나 정확·안정적으로 내는지 재는 도구이고, <b>노래 한 구절을 녹음하면 문제점도 짚어 줍니다</b>(아래 🎤).</p>
     <ol class="steps">
       <li><b>① 기준 만들기 (5분)</b> — 아래 '이번 묶음'을 <b>기준</b>으로 두고, 편한 음으로 "아~"를 <b>5초씩 5번</b> 녹음합니다. 평소 소리 그대로. 녹음할 때마다 바로 아래에 <i>음정이 맞는지 · 음이 안 흔들리는지 · 몇 초 이어졌는지</i>가 나옵니다.</li>
       <li><b>② 내 변동폭 보기</b> — 5번이 쌓이면 ③ 판정표에 "같은 소리를 내도 저절로 이만큼 흔들린다"가 나옵니다. 이게 내 기준선입니다.</li>
@@ -124,7 +135,8 @@ textarea{width:100%;min-height:90px;font:12px/1.4 monospace;border:1px solid var
       <li><b>④ 시도 녹음 (2~3번)</b> — 묶음을 <b>시도</b>로 바꾸고 똑같이 5초 "아~"를 2~3번 녹음합니다.</li>
       <li><b>⑤ 판정 보기</b> — ③ 판정표에서 <b>음정 오차 · 음 흔들림 · 이어진 길이</b>가 기준선 밖으로 나가 <b>좋아짐</b>이면 효과 있음, 안쪽이면 "차이 없음(우연일 수 있음)"입니다.</li>
     </ol>
-    <p class="tip">조건을 매번 똑같이 하세요(마이크 거리·장소·자세). 폰으로 한 기록은 폰으로만 비교하세요. 이 도구는 아직 <b>단음 안정성</b>만 잽니다 — 노래 전체의 문제점 진단은 다음 단계입니다.</p>
+    <p style="margin:8px 0"><b>🎤 노래를 진단받고 싶다면:</b> 아래 '과제'를 <b>노래 한 구절</b>로 바꾸고, 한 소절(10~30초)을 <b>반주 없이</b> 부르세요. 바로 아래 '노래 문제점 진단'에 <b>음별 그림 · 잘한 점 · 먼저 고칠 것 1가지와 연습법</b>이 나옵니다. 그 연습을 하고 <b>같은 구절을 다시 녹음</b>하면 '지난번 대비'로 나아졌는지 확인합니다.</p>
+    <p class="tip">조건을 매번 똑같이 하세요(마이크 거리·장소·자세). 폰으로 한 기록은 폰으로만 비교하세요. 노래 진단의 기준은 임시값이고 원인 설명은 가설입니다.</p>
   </details>
 
   <div class="card">
@@ -134,7 +146,7 @@ textarea{width:100%;min-height:90px;font:12px/1.4 monospace;border:1px solid var
         <select id="task">
           <option value="hold5">한 음 5초 길게 (아~)</option>
           <option value="mpt">한 음 최대한 길게 (숨 끝까지)</option>
-          <option value="phrase">구절 부르기 (같은 구절 반복)</option>
+          <option value="phrase">노래 한 구절 (문제점 진단)</option>
         </select>
       </label>
       <label>목표 음 (선택, 예: A3, C4, F#3)
@@ -167,6 +179,7 @@ textarea{width:100%;min-height:90px;font:12px/1.4 monospace;border:1px solid var
         <input type="file" id="fileCap" accept="audio/*" capture>
       </label>
     </div>
+    <p class="tip" id="phraseTip" style="display:none"><b>노래 진단 녹음법</b> — 한 소절(10~30초)을 <b>반주 없이 혼자</b> 부르세요. 반주를 들으려면 <b>이어폰</b>을 끼고 마이크에 반주 소리가 들어가지 않게 하세요(섞이면 진단이 틀립니다). 같은 구절을 연습 전·후로 다시 녹음하면 '지난번 대비'가 나옵니다.</p>
     <div id="msg"></div>
     <p class="tip" id="phoneHow" style="display:none"><b>폰에서 녹음하는 법</b> — 폰 기본 녹음 앱(아이폰: 음성 메모 → 공유 → 파일에 저장 / 갤럭시: 음성 녹음)으로 <b>5초 정도</b> 녹음한 뒤 위의 '녹음 파일 올리기'에서 그 파일을 고르세요. 분석은 이 폰 안에서만 이루어지고 파일은 어디로도 보내지지 않습니다. 녹음 앱의 '잡음 제거'가 있으면 끄세요.</p>
   </div>
@@ -174,6 +187,11 @@ textarea{width:100%;min-height:90px;font:12px/1.4 monospace;border:1px solid var
   <div class="card" id="fbCard" style="display:none">
     <h2>방금 녹음 — 바로 보는 피드백 <span class="tip">(직접 잰 값만 · 기준은 임시값)</span></h2>
     <div id="fb"></div>
+  </div>
+
+  <div class="card" id="diagCard" style="display:none">
+    <h2>🎤 노래 문제점 진단 <span class="tip">(숫자는 직접 측정 · 원인 설명은 가설)</span></h2>
+    <div id="diag"></div>
   </div>
 
   <div class="card">
@@ -191,7 +209,7 @@ textarea{width:100%;min-height:90px;font:12px/1.4 monospace;border:1px solid var
 
 <script>
 // ===== 설정 =====
-const TASKS = {hold5:"한 음 5초 길게", mpt:"한 음 최대한 길게", phrase:"구절 부르기"};
+const TASKS = {hold5:"한 음 5초 길게", mpt:"한 음 최대한 길게", phrase:"노래 한 구절"};
 // grade: A=직접 측정(의미가 분명) / B=연구 지표(가설·참고, 좋고 나쁨 판정 안 함) / R=참고(마이크 거리 영향)
 // dir: lower=낮을수록 좋음 / higher=높을수록 좋음 / null=방향 판정 안 함
 const METRICS = [
@@ -446,10 +464,243 @@ const VLDSP = (() => {
     const q = { clip_frac: rnd(clipFrac || 0, 5), peak: rnd(peak || 0, 3), noise_floor_db: nf == null ? null : rnd(nf, 1), snr_db: nf == null ? null : rnd(lv - nf, 1), voiced_sec: rnd(nOk / FFPS, 2), total_sec: rnd(y.length / SR, 2) };
     return { metrics: m, quality: q };
   }
-  return { analyze, yinTrack, SR };
+  return { analyze, yinTrack, vibStats, SR };
 })();
 if (typeof module !== "undefined") module.exports = VLDSP;
 //@@DSP-END
+//@@DIAG-BEGIN
+// 노래 한 구절 진단: 16kHz 모노 녹음 → 음표로 나눔 → 문제점(숫자 근거 + 연습 제안). 브라우저·노드 공용.
+// 모든 판정 기준은 '임시값'(가설)이다. 직접 잰 숫자와, 그 숫자가 흔히 뜻하는 바(가설)를 분리해서 보여 준다.
+const VLDIAG = (() => {
+  const D = (typeof VLDSP !== "undefined") ? VLDSP : require("./dsp.js");
+  const FPS = 125;            // 음정 추적 프레임/초 (16000/128)
+  const NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+  const median = a => { if (!a.length) return NaN; const b = Array.from(a).sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+  const mean = a => { let s = 0; for (const x of a) s += x; return a.length ? s / a.length : NaN; };
+  const sdv = a => { if (a.length < 2) return 0; const m = mean(a); let s = 0; for (const x of a) s += (x - m) * (x - m); return Math.sqrt(s / a.length); };
+  const w100 = x => ((((x + 50) % 100) + 100) % 100) - 50;                 // 가장 가까운 반음과의 차이(−50~+50¢)
+  const circ = x => ((((x + 50) % 100) + 100) % 100) - 50;
+  const r1 = x => Math.round(x * 10) / 10, r0 = Math.round;
+  // cents(55Hz=A1 기준) → 음 이름. A1 = MIDI 33
+  const noteName = (c, off) => { const midi = 33 + Math.round((c - off) / 100); return NAMES[((midi % 12) + 12) % 12] + (Math.floor(midi / 12) - 1); };
+  const hzOf = c => 55 * Math.pow(2, c / 1200);
+
+  // ---------- 1) 음표 나누기 ----------
+  function splitNotes(T) {
+    const nF = T.ok.length, ok = T.ok, raw = T.cents;
+    // 5프레임 중앙값으로 매끄럽게
+    const sm = new Float64Array(nF).fill(NaN);
+    for (let t = 0; t < nF; t++) if (ok[t]) { const nb = []; for (let k = Math.max(0, t - 2); k <= Math.min(nF - 1, t + 2); k++) if (ok[k]) nb.push(raw[k]); sm[t] = median(nb); }
+    // 소리 크기(5프레임 평균) — 같은 음 반복(끊어 부름)을 나누는 데 쓴다
+    const lv = new Float64Array(nF);
+    for (let t = 0; t < nF; t++) { let s = 0, c = 0; for (let k = Math.max(0, t - 2); k <= Math.min(nF - 1, t + 2); k++) { s += T.rmsDb[k]; c++; } lv[t] = s / c; }
+    // 이어진 소리 구간(틈 3프레임까지 이어 봄)
+    const runs = [];
+    for (let t = 0; t < nF;) {
+      if (!ok[t]) { t++; continue; }
+      let a = t, b = t; while (b + 1 < nF && (ok[b + 1] || ok[b + 2] || ok[b + 3])) b++;
+      while (!ok[b]) b--; runs.push([a, b]); t = b + 1;
+    }
+    const segs = [];
+    runs.forEach(([a, b], ri) => {
+      // 크기가 크게 패인 곳에서 먼저 자름
+      const cuts = [];
+      for (let t = a + 12; t <= b - 12; t++) {
+        let mn = true; for (let k = t - 6; k <= t + 6; k++) if (lv[k] < lv[t]) { mn = false; break; }
+        if (!mn) continue;
+        let lm = -999, rm = -999; for (let k = t - 12; k <= t - 3; k++) lm = Math.max(lm, lv[k]); for (let k = t + 3; k <= t + 12; k++) rm = Math.max(rm, lv[k]);
+        if (lv[t] < Math.min(lm, rm) - 6 && (!cuts.length || t - cuts[cuts.length - 1] > 12)) cuts.push(t);
+      }
+      const pieces = []; let s0 = a; for (const c of cuts) { pieces.push([s0, c]); s0 = c + 1; } pieces.push([s0, b]);
+      pieces.forEach(([pa, pb], pi) => {
+        let cur = [], pend = [];
+        const close = () => { if (cur.length) segs.push({ frames: cur, run: ri }); };
+        for (let t = pa; t <= pb; t++) {
+          if (!ok[t]) continue;
+          if (cur.length < 6) { cur.push(t); continue; }
+          const rec = median(cur.slice(-8).map(k => sm[k])), anc = median(cur.slice(0, 10).map(k => sm[k]));
+          const dr = sm[t] - rec, da = sm[t] - anc;
+          if (Math.abs(dr) > 50 || Math.abs(da) > 80) {
+            pend.push([t, Math.abs(dr) > 50]);
+            const step = pend.length >= 3 && pend.every(p => p[1]), slow = pend.length >= 5;
+            if (step || slow) { close(); cur = pend.map(p => p[0]); pend = []; }
+          } else { if (pend.length) { for (const p of pend) cur.push(p[0]); pend = []; } cur.push(t); }
+        }
+        for (const p of pend) cur.push(p[0]); close();
+      });
+    });
+    return { segs, sm, lv };
+  }
+
+  // ---------- 2) 진단 ----------
+  function diagnose(y) {
+    if (!y || y.length < 16000 * 3) return { error: "구절이 너무 짧습니다. 3초 이상(되도록 10~30초) 부르세요." };
+    const T = D.yinTrack(y), nF = T.ok.length; let nOk = 0; for (const v of T.ok) nOk += v;
+    if (nOk < 100) return { error: "노래 소리를 충분히 잡지 못했습니다. 마이크 가까이에서, 조용한 곳에서, 반주 없이 부르세요." };
+    const { segs, sm, lv } = splitNotes(T);
+    // 음표 후보: 0.15초(19프레임) 이상. 그보다 짧은 조각은 '이음/미끄러짐'
+    const MINF = 19; const notes = [];
+    segs.forEach((sg, i) => {
+      const fr = sg.frames; if (fr.length < MINF) return;
+      const n = fr.length, f0 = fr[0], f1 = fr[n - 1];
+      const mid = fr.slice(Math.floor(n * 0.2), Math.max(Math.floor(n * 0.2) + 3, Math.ceil(n * 0.75)));
+      const c0 = median(mid.map(k => sm[k]));
+      const dur = (f1 - f0 + 1) / FPS;
+      const note = { i: notes.length, t0: f0 / FPS, t1: (f1 + 1) / FPS, dur, c: c0, f0, f1, n, level: median(fr.map(k => T.rmsDb[k])), onset: null, tail: null, sd: null, vib: null };
+      // 시작: 같은 소리 구간의 맨 앞 음표이면 시작 높이를 본다(바로 앞의 짧은 조각이 있으면 그것이 '끌어올림')
+      const prev = segs[i - 1];
+      const firstOfRun = !prev || prev.run !== sg.run || (f0 - prev.frames[prev.frames.length - 1] > 6);
+      if (prev && prev.run === sg.run && prev.frames.length < MINF && prev.frames.length >= 4 && (f0 - prev.frames[prev.frames.length - 1]) <= 4) {
+        const prevPrev = segs[i - 2]; const startsRun = !prevPrev || prevPrev.run !== sg.run || (prev.frames[0] - prevPrev.frames[prevPrev.frames.length - 1] > 6);
+        if (startsRun) note.onset = median(prev.frames.map(k => sm[k])) - c0;
+      } else if (firstOfRun) { note.onset = median(fr.slice(0, 6).map(k => sm[k])) - c0; }
+      // 끝: 0.4초 이상 음표의 마지막 15%(서서히 처지는 모양도 잡으려고 끝부분만 봄)
+      if (dur >= 0.4) { const k0 = Math.min(n - 6, Math.floor(n * 0.85)); note.tail = median(fr.slice(k0).map(k => sm[k])) - c0; }   // 마지막 15%
+      // 곧은 음 흔들림 / 비브라토: 0.6초 이상
+      if (dur >= 0.6) {
+        const core = fr.slice(Math.floor(n * 0.12), Math.ceil(n * 0.88)).map(k => T.cents[k]);
+        if (core.length >= 60) {
+          const vs = D.vibStats(core); note.vib = vs;
+          const x = core.map((_, j) => j), m = mean(x), my = mean(core); let sxx = 0, sxy = 0; for (let j = 0; j < core.length; j++) { sxx += (x[j] - m) ** 2; sxy += (x[j] - m) * (core[j] - my); }
+          const a = sxx ? sxy / sxx : 0; note.sd = sdv(core.map((v, j) => v - (a * (j - m) + my)));
+        }
+      }
+      notes.push(note);
+    });
+    if (notes.length < 3) return { error: `음표를 ${notes.length}개밖에 나누지 못했습니다. 3개 이상의 또렷한 음이 있는 구절(5초 이상)을 부르세요.` };
+
+    // ---------- 음정 격자 맞추기: 이 구절에서 가장 잘 맞는 반음 격자(−50~+50¢ 이동)를 찾는다 ----------
+    const gridFit = list => { let best = 0, bs = 1e18; for (let o = -50; o < 50; o++) { let s = 0; for (const nt of list) s += Math.min(nt.dur, 1.5) * Math.abs(w100(nt.c - o)); if (s < bs) { bs = s; best = o; } } return best; };
+    const off = gridFit(notes);
+    for (const nt of notes) { nt.dev = w100(nt.c - off); nt.name = noteName(nt.c, off); }
+
+    const N = notes.length, totalSec = y.length / 16000, voicedSec = nOk / FPS;
+    const issues = [], strengths = [];
+    const share = (list, f) => list.length ? list.filter(f).length / list.length : 0;
+    const idxs = (list, f) => list.filter(f).map(n => n.i);
+    const S = { n_notes: N };
+
+    // (1) 음정 어긋남
+    {
+      const elig = notes.filter(n => n.dur >= 0.25), bad = elig.filter(n => Math.abs(n.dev) >= 30);
+      const sh = share(elig, n => Math.abs(n.dev) >= 30); S.off_share = Math.round(sh * 100) / 100; S.off_mean = r1(mean(elig.map(n => Math.abs(n.dev))));
+      if (elig.length >= 4 && bad.length >= 3 && sh >= 0.25) {
+        const neg = bad.filter(n => n.dev < 0).length / bad.length, dir = neg >= 0.65 ? "낮게(플랫)" : neg <= 0.35 ? "높게(샵)" : "높고 낮게 섞여서";
+        issues.push({ id: "off_pitch", title: "음정이 어긋난 음이 있음", severity: Math.min(1, sh * 1.5), level: sh >= 0.45 ? "bad" : "warn", where: bad.map(n => n.i),
+          found: `음 ${elig.length}개 중 ${bad.length}개(${r0(sh * 100)}%)가 가장 가까운 음에서 30¢ 이상 벗어났습니다(평균 어긋남 ${S.off_mean}¢). 어긋난 음은 주로 ${dir} 불렀습니다.`,
+          why: "반음(100¢)의 3분의 1 이상 벗어나면 들을 때 '살짝 틀렸다'로 들리기 쉽습니다. 음을 머릿속에서 정확히 듣지 못했거나, 숨·힘이 모자란 곳에서 처지거나 올라가는 경우가 흔합니다(해석은 가설).",
+          fix: ["느리게 한 음씩: 기준음(▶ 기준음 듣기)을 먼저 듣고, 소리 내기 직전에 속으로 그 음을 한 번 노래한 뒤 시작합니다.", "어긋난 음만 따로 떼어 3~5번 반복해 녹음하고, 위 '음 표'에서 그 음의 어긋남이 줄었는지 확인하세요."] });
+      } else if (elig.length >= 4 && sh <= 0.12) strengths.push(`음정이 대체로 맞습니다 — 음 ${elig.length}개 중 30¢ 이상 벗어난 음 ${bad.length}개.`);
+    }
+    // (2) 음 끝 처짐 / 올라감
+    {
+      const el = notes.filter(n => n.tail != null), dn = el.filter(n => n.tail <= -25), up = el.filter(n => n.tail >= 25);
+      S.flat_tail_share = Math.round(share(el, n => n.tail <= -25) * 100) / 100; S.sharp_tail_share = Math.round(share(el, n => n.tail >= 25) * 100) / 100;
+      if (el.length >= 4 && dn.length >= 3 && dn.length / el.length >= 0.3) {
+        issues.push({ id: "flat_tail", title: "음 끝에서 음이 내려감", severity: Math.min(1, dn.length / el.length * 1.4), level: "warn", where: dn.map(n => n.i),
+          found: `0.4초 이상 이어 부른 음 ${el.length}개 중 ${dn.length}개에서 음의 마지막 부분이 중간보다 25¢ 이상 낮아졌습니다(평균 ${r0(mean(dn.map(n => n.tail)))}¢).`,
+          why: "음 끝이 처지는 것은 숨의 압력이 끝에서 빠질 때 나타나는 흔한 모양이라고 알려져 있습니다. 다만 일부러 내리는 장식(폴오프)일 수도 있습니다(가설).",
+          fix: ["풍선을 불듯 같은 세기의 숨을 음 끝까지 보냅니다. 끝에서 '놓지' 말고 음이 끝나는 순간까지 압력을 유지하세요.", "벽에 등을 기대고 갈비뼈를 옆으로 넓힌 채(마시는 동안 어깨가 올라가지 않게) 한 음 5초를 내 보세요."] });
+      } else if (el.length >= 4 && S.flat_tail_share <= 0.1) strengths.push("음 끝까지 높이를 잘 유지합니다(끝에서 내려가는 음이 거의 없음).");
+      if (el.length >= 4 && up.length >= 3 && up.length / el.length >= 0.3)
+        issues.push({ id: "sharp_tail", title: "음 끝에서 음이 올라감", severity: Math.min(1, up.length / el.length * 1.2), level: "warn", where: up.map(n => n.i),
+          found: `0.4초 이상 이어 부른 음 ${el.length}개 중 ${up.length}개에서 음 끝이 중간보다 25¢ 이상 높아졌습니다.`,
+          why: "끝에서 힘을 줘서 밀어 올리는 습관이거나, 다음 음을 미리 향해 가는 경우입니다(가설).",
+          fix: ["음 끝을 '밀지' 말고 놓듯이 마무리합니다. 끝 0.3초에 힘을 더하지 않는 것만 신경 써 보세요."] });
+    }
+    // (3) 시작 때 끌어올림
+    {
+      const el = notes.filter(n => n.onset != null), sc = el.filter(n => n.onset <= -40);
+      S.scoop_share = Math.round(share(el, n => n.onset <= -40) * 100) / 100;
+      if (el.length >= 4 && sc.length >= 3 && sc.length / el.length >= 0.3)
+        issues.push({ id: "scoop", title: "음을 아래에서 끌어올려 시작함", severity: Math.min(1, sc.length / el.length * 1.2), level: "warn", where: sc.map(n => n.i),
+          found: `소리를 새로 시작하는 음 ${el.length}개 중 ${sc.length}개가 목표 높이보다 40¢ 이상 낮게 시작해 올라왔습니다(평균 ${r0(mean(sc.map(n => n.onset)))}¢).`,
+          why: "목표 음을 못 찾은 채 시작해서 소리로 찾아가는 모양이라 음정이 흐릿하게 들릴 수 있습니다. 장식으로 쓰는 미끄러짐이면 문제가 아닙니다(가설).",
+          fix: ["소리 내기 전에 목표 음을 속으로 먼저 듣고, 말하듯 'Hey!'로 그 높이에서 바로 시작해 봅니다(코치 영상 요약 처방).", "무게를 싣기 전에 가볍고 깨끗하게 먼저 착지한 뒤 키우세요."] });
+    }
+    // (4) 음 흔들림 (비브라토 없는 긴 음)
+    {
+      const el = notes.filter(n => n.sd != null && !(n.vib && n.vib.vib_present)), un = el.filter(n => n.sd >= 20);
+      S.unstable_share = Math.round(share(el, n => n.sd >= 20) * 100) / 100; S.sd_median = el.length ? r1(median(el.map(n => n.sd))) : null;
+      if (el.length >= 2 && un.length >= 2 && un.length / el.length >= 0.3)
+        issues.push({ id: "unstable", title: "긴 음이 흔들림", severity: Math.min(1, un.length / el.length), level: "warn", where: un.map(n => n.i),
+          found: `0.6초 이상 이어 부른 곧은 음 ${el.length}개 중 ${un.length}개의 흔들림이 20¢ 이상입니다(가장 흔들린 음 ${r0(Math.max(...un.map(n => n.sd)))}¢).`,
+          why: "숨이 불규칙하게 나오거나 음을 찾는 중이거나, 목·어깨에 힘이 들어갈 때 나타납니다(가설).",
+          fix: ["빨대를 물고 불며 소리 내기 또는 입술 떨기(반폐쇄)로 숨을 고르게 보내며 한 음 5초 유지를 연습하세요(코치 영상 요약 처방).", "위 '한 음 5초' 과제로 내 변동폭을 재서, 흔들림이 진짜 줄었는지 확인하세요."] });
+      else if (el.length >= 2 && S.unstable_share <= 0.1) strengths.push(`긴 음이 안정적입니다(곧은 음 흔들림 중앙값 ${S.sd_median}¢).`);
+    }
+    // (5) 비브라토
+    {
+      const el = notes.filter(n => n.vib && n.dur >= 0.8), vb = el.filter(n => n.vib.vib_present);
+      S.vib_share = el.length ? Math.round(vb.length / el.length * 100) / 100 : null;
+      if (vb.length >= 2) {
+        const rate = median(vb.map(n => n.vib.vib_rate_hz)), ext = median(vb.map(n => n.vib.vib_extent_cents)); S.vib_rate = r1(rate); S.vib_ext = r0(ext);
+        const prob = [];
+        if (rate < 4.3) prob.push(`느린 편(${r1(rate)}Hz)`); else if (rate > 7.8) prob.push(`빠른 편(${r1(rate)}Hz)`);
+        if (ext > 150) prob.push(`폭이 넓은 편(${r0(ext)}¢)`);
+        if (prob.length) issues.push({ id: "vibrato", title: "비브라토가 고르지 않음", severity: 0.35, level: "neu", where: vb.map(n => n.i),
+          found: `비브라토가 ${vb.length}개 음에 나타났고 중앙값은 속도 ${r1(rate)}Hz · 폭 ${r0(ext)}¢입니다. ${prob.join(", ")}.`,
+          why: "자연스러운 비브라토는 대략 초당 4.5~7.5번이라고 알려져 있습니다(참고). 억지로 흔들면 느리거나 넓어지기 쉽습니다.",
+          fix: ["비브라토를 만들려 하지 말고, 같은 숨의 세기로 길게 보내면서 힘을 빼 보세요. 자연스럽게 생기는 것이 정상 속도에 가깝습니다."] });
+        else strengths.push(`비브라토가 자연스러운 범위입니다(속도 ${r1(rate)}Hz, 폭 ${r0(ext)}¢).`);
+      }
+    }
+    // (6) 곡 전체 처짐/올라감: 앞 3분의 1과 뒤 3분의 1의 격자 위치 비교
+    {
+      S.drift_c = null;
+      if (N >= 12 && totalSec >= 6) {
+        // 앞 3분의 1과 뒤 3분의 1 음표가 전체 격자에서 벗어난 정도의 평균 차이. 표본이 작으니 '우연보다 확실히 클 때만'(차이 ≥ 28¢ 이고 오차범위의 2배 이상)
+        const k = Math.floor(N / 3), A = notes.slice(0, k), B = notes.slice(N - k), da = A.map(n => n.dev), db = B.map(n => n.dev);
+        const dd = mean(db) - mean(da), se = Math.sqrt(sdv(da) ** 2 / da.length + sdv(db) ** 2 / db.length); S.drift_c = r0(dd);
+        if (Math.abs(dd) >= 28 && Math.abs(dd) >= 2 * se) issues.push({ id: "drift", title: dd < 0 ? "갈수록 전체 음이 내려감" : "갈수록 전체 음이 올라감", severity: Math.min(1, Math.abs(dd) / 50), level: "warn", where: B.map(n => n.i),
+          found: `구절 앞부분보다 뒷부분의 음 높이가 평균 ${Math.abs(dd)}¢ ${dd < 0 ? "낮습니다" : "높습니다"}(앞 ${A.length}개 음 대 뒤 ${B.length}개 음).`,
+          why: dd < 0 ? "숨이 줄면서 전체가 처지는 전형적인 모양입니다. 긴 구절을 숨 한 번에 끌고 가거나, 시작을 너무 높게 잡았을 때도 생깁니다(가설)." : "점점 힘이 들어가면서 조여 올라가고 있지 않은지 확인하세요(가설).",
+          fix: dd < 0 ? ["시작 키를 반음~온음 낮춰 같은 구절을 불러 보고, 끝까지 높이가 유지되는지 보세요.", "중간에 숨 쉴 자리를 하나 더 만들어서 끝까지 같은 숨 압력으로 가세요."] : ["끝 부분에서 목·어깨 힘을 빼고, 소리를 키우기보다 숨을 일정하게 유지해 보세요."] });
+        else if (Math.abs(dd) <= 10 && se < 15) strengths.push("구절이 끝날 때까지 음 높이의 기준이 흐트러지지 않습니다.");
+      }
+    }
+    // (7) 호흡 덩어리(쉼 0.4초 미만으로 이어진 음들) 끝에서 소리가 꺼짐
+    const groups = []; { let g = [notes[0]]; for (let i = 1; i < N; i++) { if (notes[i].t0 - notes[i - 1].t1 < 0.4) g.push(notes[i]); else { groups.push(g); g = [notes[i]]; } } groups.push(g); }
+    {
+      const gg = groups.filter(g => g.length >= 3 && (g[g.length - 1].t1 - g[0].t0) >= 2), drop = gg.filter(g => { const lastL = g[g.length - 1].level, m = median(g.slice(0, -1).map(n => n.level)); return lastL <= m - 8; });
+      S.end_drop_share = gg.length ? Math.round(drop.length / gg.length * 100) / 100 : null;
+      if (gg.length >= 2 && drop.length >= 2 && drop.length / gg.length >= 0.5)
+        issues.push({ id: "end_drop", title: "프레이즈 끝에서 소리가 꺼짐", severity: Math.min(1, drop.length / gg.length), level: "warn", where: drop.map(g => g[g.length - 1].i),
+          found: `숨 한 번에 이어 부른 덩어리 ${gg.length}개 중 ${drop.length}개에서 마지막 음이 앞 음들보다 8dB 이상 작아졌습니다.`,
+          why: "숨이 모자라 끝이 힘없이 꺼지는 모양일 수 있습니다. 표현으로 일부러 줄이는 것이면 문제가 아닙니다(가설).",
+          fix: ["시작 때 숨을 너무 많이 쓰지 말고, 마지막 음에서 갈비뼈를 유지해 보세요(촛불을 끄지 않을 만큼의 일정한 압력).", "마시는 숨을 한 번 더 확보할 자리를 찾아 보세요."] });
+    }
+    S.longest_breath_s = r1(Math.max(...groups.map(g => g[g.length - 1].t1 - g[0].t0)));
+    // (8) 높은 음에서 어긋남이 커짐
+    {
+      S.high_pen = null;
+      if (N >= 8) {
+        const srt = notes.slice().sort((a, b) => a.c - b.c), k = Math.max(2, Math.floor(N / 3)), lo = srt.slice(0, k), hi = srt.slice(N - k);
+        const el = list => list.map(n => Math.abs(n.dev)), a = mean(el(lo)), b = mean(el(hi)); S.high_pen = r1(b - a);
+        if (b - a >= 12 && b >= 20) issues.push({ id: "high_note", title: "높은 음에서 어긋남이 커짐", severity: Math.min(1, (b - a) / 30), level: "warn", where: hi.map(n => n.i),
+          found: `가장 높은 음 ${hi.length}개의 평균 음정 어긋남이 ${r0(b)}¢로, 가장 낮은 음 ${lo.length}개(${r0(a)}¢)보다 ${r0(b - a)}¢ 큽니다.`,
+          why: "고음에서 힘으로 밀어 올리면 음정이 흔들리거나 벗어나기 쉽다고 알려져 있습니다(가설).",
+          fix: ["고음은 말하듯 'Hey!'로 시작해 음정을 얹고, 소리를 키우기보다 가볍게 넘겨 보세요(코치 영상 요약 처방).", "목이 조이면 하품하듯 목을 넓혀 시작하거나 반폐쇄(허밍·입술 떨기)로 먼저 음을 잡아 보세요."] });
+      }
+    }
+    // (9) 강약 변화
+    {
+      const L = notes.map(n => n.level).sort((a, b) => a - b), span = N >= 8 ? L[Math.floor(N * 0.9)] - L[Math.floor(N * 0.1)] : null; S.dyn_span_db = span == null ? null : r1(span);
+      if (span != null && span < 3) issues.push({ id: "flat_dyn", title: "강약 변화가 거의 없음", severity: 0.15, level: "neu", where: [],
+        found: `음들의 크기 차이가 ${r1(span)}dB로 거의 같습니다.`, why: "표현의 문제입니다. 음정·안정성이 먼저이고 이것은 나중에 보세요(참고).", fix: ["중요한 단어 하나만 살짝 크게, 끝 단어는 살짝 작게 해 보세요."] });
+    }
+    issues.sort((a, b) => b.severity - a.severity);
+    const lowC = Math.min(...notes.map(n => n.c)), highC = Math.max(...notes.map(n => n.c));
+    return {
+      ok: true, notes, issues, strengths, summary: S, tuning_off: off,
+      info: { n_notes: N, total_sec: r1(totalSec), voiced_sec: r1(voicedSec), low: noteName(lowC, off), high: noteName(highC, off), low_hz: r0(hzOf(lowC)), high_hz: r0(hzOf(highC)), span_semitones: r0((highC - lowC) / 100), longest_breath_s: S.longest_breath_s },
+      viz: { frames: (() => { const o = []; for (let t = 0; t < nF; t += 2) if (T.ok[t]) o.push([r1(t / FPS * 100) / 100, r0(sm[t])]); return o; })(), dur: totalSec }
+    };
+  }
+  return { diagnose, splitNotes, NAMES };
+})();
+if (typeof module !== "undefined") module.exports = VLDIAG;
+//@@DIAG-END
 
 // ===== 저장·분석 백엔드: 서버(PC, 파이썬 분석) 또는 폰 단독(브라우저 분석, 이 기기에만 저장) =====
 async function api(path, opt){ const r = await fetch(path, opt); const j = await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||("서버 오류 "+r.status)); return j; }
@@ -590,6 +841,7 @@ async function upload(mono, sr, fname){
   const p = {task:$("task").value, group:document.querySelector("input[name=grp]:checked").value, target_label:$("target").value.trim(), target_hz:hz, memo:($("memo").value||fname||"")};
   try{
     const t = await Backend.add(mono, sr, p);
+    if(p.task==="phrase"){ $("recInfo").textContent = "노래 진단 중…"; await runDiag(t, mono, sr); }
     $("recInfo").textContent = "대기 중"; lastId = t.id; render(); showFb(t);
     window.scrollTo({top:$("fbCard").offsetTop-10,behavior:"smooth"});
   }catch(e){ $("recInfo").textContent = "대기 중"; say(esc(e.message),"err"); }
@@ -598,12 +850,12 @@ async function upload(mono, sr, fname){
 // ===== 피드백 (직접 잰 값만, 임시 기준) =====
 let lastId = null;
 function showFb(t){
-  const m = t.metrics, q = t.quality, items = [];
+  const m = t.metrics, q = t.quality, items = [], isPhrase = t.task==="phrase";
   const add = (lvl, title, body) => items.push({lvl,title,body});
   if(q.clip_frac>0.001) add("bad","녹음이 찌그러짐",`소리가 너무 커서 ${(q.clip_frac*100).toFixed(2)}%가 잘렸습니다. 마이크를 더 멀리하거나 입력 볼륨을 낮춰 다시 녹음하세요. (잘린 녹음은 지표가 틀어집니다)`);
   if(q.snr_db==null) add("neu","배경 소리를 못 쟀음","소리 내기 전·후 조용한 구간이 0.3초 이상 있어야 배경 소리를 잴 수 있습니다. 녹음을 시작하고 한 박자 쉬었다가 소리 내 보세요.");
   else if(q.snr_db<20) add("warn","주변 소리가 큼",`목소리와 배경 소리 차이가 ${q.snr_db}dB입니다. 20dB 이상(조용한 방)이 좋습니다.`);
-  if(m.pitch_err_cents!=null){
+  if(m.pitch_err_cents!=null && !isPhrase){
     const e = m.pitch_err_cents, a = Math.abs(e), dir = e>0?"높게":"낮게";
     if(m.octave_off) add("warn","옥타브가 다름","목표 음과 한 옥타브 이상 차이 나는 높이로 불렀습니다. 가장 가까운 같은 이름의 음 기준으로 오차를 계산했습니다.");
     if(a<=25) add("good","음정 맞음",`목표 음에서 ${a.toFixed(0)}¢ ${e>=0?"높음":"낮음"} (±25¢ 이내).`);
@@ -620,14 +872,106 @@ function showFb(t){
       add("warn", m.drift_cents_per_s<0?"갈수록 음이 처짐":"갈수록 음이 올라감", `초당 ${Math.abs(m.drift_cents_per_s).toFixed(0)}¢씩 ${m.drift_cents_per_s<0?"내려갑니다. 숨이 줄면서 처지는 전형적인 모양입니다. 끝까지 같은 세기의 숨으로 보내 보세요.":"올라갑니다. 점점 힘이 들어가며 음이 조여지고 있지 않은지 확인하세요."}`);
   }
   if(t.task==="mpt") add("neu","한 번에 낸 길이",`${m.mpt_s}초 (성인 평균은 대략 15~25초 정도라고 알려져 있어요. 참고용). 같은 방식으로 반복했을 때 늘어나는지를 보세요.`);
-  if(!items.length) add("neu","특별한 문제 없음","이 과제에서 바로 말해 줄 수 있는 직접 측정 문제가 없습니다. 아래 변동폭 표로 이전 녹음과 비교하세요.");
+  if(isPhrase && !items.length) add("good","녹음 상태 양호","찌그러짐·배경 소리 문제가 없습니다. 노래 내용의 진단은 바로 아래 '노래 문제점 진단'을 보세요.");
+  else if(!items.length) add("neu","특별한 문제 없음","이 과제에서 바로 말해 줄 수 있는 직접 측정 문제가 없습니다. 아래 변동폭 표로 이전 녹음과 비교하세요.");
   const ic = {good:"✅",warn:"⚠️",bad:"❗",neu:"ℹ️"};
-  const kp = [["음정 오차", m.pitch_err_cents!=null?(m.pitch_err_cents>0?"+":"")+m.pitch_err_cents+"¢":"—"],["음 흔들림",m.hold_sd_cents!=null?m.hold_sd_cents+"¢":"—"],
+  const kp = isPhrase ? [["길이",q.total_sec+"초"],["녹음 품질",q.snr_db==null?"SNR —":`SNR ${q.snr_db}dB`]] : [["음정 오차", m.pitch_err_cents!=null?(m.pitch_err_cents>0?"+":"")+m.pitch_err_cents+"¢":"—"],["음 흔들림",m.hold_sd_cents!=null?m.hold_sd_cents+"¢":"—"],
               ["이어진 길이",m.mpt_s+"초"],["또렷함 CPP",m.cpp_db!=null?m.cpp_db+" dB":"—"],["녹음 품질",q.snr_db==null?"SNR —":`SNR ${q.snr_db}dB`]];
   $("fb").innerHTML = `<div class="kpi">${kp.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join("")}</div>
     <ul class="fb" style="padding-left:20px;margin:6px 0">${items.map(i=>`<li>${ic[i.lvl]} <span class="tag">${esc(i.title)}</span> — ${i.body}</li>`).join("")}</ul>
     <p class="tip">※ 판정 기준(±25¢, 15¢, 30¢ 등)은 이 도구가 임시로 정한 값이라 정답이 아닙니다. 내 변동폭(③)이 쌓이면 그것이 더 믿을 만한 기준입니다. 밝기·공기소리 같은 연구 지표는 아직 좋고 나쁨을 말해 주지 않습니다.</p>`;
   $("fbCard").style.display = "";
+  showDiag(t);
+}
+
+// ===== 노래 문제점 진단 화면 =====
+const DLS = "vl_diag_v1"; let diagSum = {}; const diagMem = {};
+try{ diagSum = JSON.parse(localStorage.getItem(DLS)||"{}")||{}; }catch(e){ diagSum = {}; }
+function saveDiag(){ try{ localStorage.setItem(DLS, JSON.stringify(diagSum)); }catch(e){} }
+function summarizeDiag(d){ return { ...d.summary, ids:d.issues.filter(i=>i.level!=="neu").map(i=>i.id), low:d.info.low, high:d.info.high, sec:d.info.total_sec }; }
+async function runDiag(t, mono, sr){
+  try{
+    const {y} = await toMono16k(mono, sr); await nextTick();
+    const d = VLDIAG.diagnose(y);
+    if(d.ok){ diagMem[t.id] = d; diagSum[t.id] = summarizeDiag(d); saveDiag(); } else diagMem[t.id] = {error:d.error};
+  }catch(e){ diagMem[t.id] = {error:"진단하지 못했습니다("+(e.message||e.name)+")"}; }
+}
+const DUNIT = {off_pitch:"¢", flat_tail:"¢", sharp_tail:"¢", scoop:"¢", unstable:"¢", high_note:"¢"};
+function whereText(iss, d){
+  if(!iss.where || !iss.where.length) return "";
+  const val = n => iss.id==="off_pitch"||iss.id==="high_note" ? n.dev : iss.id==="flat_tail"||iss.id==="sharp_tail" ? n.tail : iss.id==="scoop" ? n.onset : iss.id==="unstable" ? n.sd : null;
+  const items = iss.where.slice(0,8).map(i=>{ const n = d.notes[i]; if(!n) return ""; const v = val(n); return `${n.t0.toFixed(1)}초 ${n.name}${v!=null?" "+(iss.id==="unstable"?"":v>0?"+":"")+Math.round(v)+"¢":""}`; }).filter(Boolean);
+  return items.length ? `<p class="tip"><span class="lb">어디서</span>${items.join(" · ")}${iss.where.length>8?" …":""}</p>` : "";
+}
+function issueHtml(iss, d, open){
+  const body = `<p><span class="lb">잰 것</span>${iss.found}</p>${whereText(iss,d)}<p><span class="lb">흔한 원인(가설)</span>${iss.why}</p>
+    <p><span class="lb">이렇게 해 보세요</span></p><ul>${iss.fix.map(f=>`<li>${f}</li>`).join("")}</ul>`;
+  const ic = {bad:"❗",warn:"⚠️",neu:"ℹ️"}[iss.level]||"•";
+  return open ? `<div class="iss ${iss.level}" data-iss="${iss.id}"><b class="tt">${ic} ${esc(iss.title)}</b>${body}</div>`
+    : `<div class="iss ${iss.level}" data-iss="${iss.id}"><details><summary>${ic} ${esc(iss.title)}</summary>${body}</details></div>`;
+}
+const CMP = [["off_share","음정이 어긋난 음의 비율","pct",0.15],["off_mean","평균 음정 어긋남(¢)","n1",6],["flat_tail_share","끝이 내려가는 음의 비율","pct",0.15],["scoop_share","아래서 끌어올려 시작하는 음의 비율","pct",0.15],
+  ["unstable_share","흔들리는 긴 음의 비율","pct",0.15],["sd_median","긴 음 흔들림 중앙값(¢)","n1",5],["end_drop_share","끝에서 꺼지는 덩어리의 비율","pct",0.25],["drift_c","전체 처짐·올라감(¢, 0에 가까울수록 좋음)","abs",12],["high_pen","고음에서 어긋남이 더 큰 정도(¢)","n1",8]];
+function compareHtml(id){
+  const list = takes.filter(t=>t.task==="phrase" && diagSum[t.id]), i = list.findIndex(t=>t.id===id);
+  if(i<1) return `<p class="tip">이 구절을 연습한 뒤 <b>같은 구절을 다시 녹음</b>하면, 여기에 '지난번 대비'가 나옵니다.</p>`;
+  const a = diagSum[list[i-1].id], b = diagSum[id], rows = [];
+  for(const [k,label,kind,th] of CMP){
+    let x=a[k], y=b[k]; if(x==null||y==null) continue;
+    const xv = kind==="abs"?Math.abs(x):x, yv = kind==="abs"?Math.abs(y):y, d = yv-xv, f = v=>kind==="pct"?Math.round(v*100)+"%":Math.round(v*10)/10;
+    const cls = Math.abs(d)<th ? "eq" : d<0 ? "up" : "dn", txt = cls==="eq" ? "비슷" : d<0 ? "▼ 좋아짐" : "▲ 나빠짐";
+    rows.push(`<tr><td>${label}</td><td>${f(xv)}</td><td>${f(yv)}</td><td class="${cls}">${txt}</td></tr>`);
+  }
+  const nd = Math.abs(a.n_notes-b.n_notes)/Math.max(a.n_notes,b.n_notes);
+  return `<table class="cmp"><tr><th>항목</th><th>지난번</th><th>이번</th><th>변화</th></tr>${rows.join("")}</table>
+    <p class="tip">음표 수: 지난번 ${a.n_notes}개 → 이번 ${b.n_notes}개.${nd>0.2?" <b>음표 수가 많이 달라 다른 구절이면 비교가 의미 없습니다.</b>":""} 같은 구절을 같은 방식으로 불렀을 때만 믿으세요. '비슷'은 우연히 흔들릴 수 있는 범위입니다.</p>`;
+}
+function drawDiag(d, hi){
+  const cv = $("dcv"); if(!cv) return; const dpr = window.devicePixelRatio||1, W = cv.clientWidth||320, H = 210;
+  cv.width = W*dpr; cv.height = H*dpr; const g = cv.getContext("2d"); g.scale(dpr,dpr); g.clearRect(0,0,W,H);
+  const notes = d.notes, off = d.tuning_off, lo = Math.min(...notes.map(n=>n.c))-120, hiC = Math.max(...notes.map(n=>n.c))+120, T = d.viz.dur;
+  const X = t => 34 + t/T*(W-42), Y = c => 10 + (1-(c-lo)/(hiC-lo))*(H-26);
+  g.font = "11px system-ui,sans-serif"; g.textBaseline = "middle";
+  const k0 = Math.ceil((lo-off)/100), k1 = Math.floor((hiC-off)/100), many = (k1-k0)>16;
+  for(let k=k0;k<=k1;k++){ const c = off+k*100, y = Y(c), nm = VLDIAG.NAMES[(((33+k)%12)+12)%12] + (Math.floor((33+k)/12)-1);
+    g.strokeStyle = nm.startsWith("C") && !nm.startsWith("C#") ? "#d8d2c4" : "#eee9de"; g.lineWidth = 1; g.beginPath(); g.moveTo(34,y); g.lineTo(W-6,y); g.stroke();
+    if(!many || (nm.startsWith("C")&&!nm.startsWith("C#"))){ g.fillStyle = "#8a8377"; g.textAlign = "right"; g.fillText(nm, 30, y); } }
+  g.fillStyle = "#c9c3b5"; for(const [t,c] of d.viz.frames){ g.fillRect(X(t)-0.6, Y(c)-0.6, 1.6, 1.6); }
+  const set = new Set(hi||[]);
+  for(const n of notes){
+    const a = Math.abs(n.dev), col = a<=15?"#16a34a":a<=30?"#d97706":"#dc2626", x0 = X(n.t0), x1 = X(n.t1), y = Y(n.c);
+    g.fillStyle = col; g.globalAlpha = .85; g.fillRect(x0, y-3, Math.max(2,x1-x0), 6); g.globalAlpha = 1;
+    if(set.has(n.i)){ g.strokeStyle = "#111"; g.lineWidth = 1.6; g.strokeRect(x0-1.5, y-7, Math.max(2,x1-x0)+3, 14); }
+    if(a>=30 && x1-x0>16){ g.fillStyle = col; g.textAlign = "center"; g.fillText((n.dev>0?"+":"")+Math.round(n.dev), (x0+x1)/2, y-12); }
+  }
+  g.fillStyle = "#8a8377"; g.textAlign = "center"; for(let s=0;s<=T;s+=Math.max(1,Math.round(T/6))) g.fillText(s+"초", X(s), H-6);
+}
+function showDiag(t){
+  const card = $("diagCard"); if(t.task!=="phrase"){ card.style.display="none"; return; }
+  card.style.display = "";
+  const d = diagMem[t.id];
+  if(!d){
+    const s = diagSum[t.id];
+    $("diag").innerHTML = s ? `<p class="tip">이 녹음의 상세 그림은 새로 고침하면 사라집니다(숫자 요약만 남음). 문제 항목: ${s.ids.length?s.ids.join(", "):"눈에 띄는 문제 없음"}.</p>${compareHtml(t.id)}` : `<p class="tip">이 녹음은 진단 기록이 없습니다.</p>`;
+    return;
+  }
+  if(d.error){ $("diag").innerHTML = `<div class="warn err">${esc(d.error)}</div>`; return; }
+  const real = d.issues.filter(i=>i.level!=="neu"), neu = d.issues.filter(i=>i.level==="neu");
+  const top = real[0], rest = real.slice(1).concat(neu);
+  let h = `<div class="kpi"><div><small>음표</small><b>${d.info.n_notes}개</b></div><div><small>음역</small><b>${d.info.low}~${d.info.high}</b></div><div><small>길이</small><b>${d.info.total_sec}초</b></div><div><small>가장 긴 숨 덩어리</small><b>${d.info.longest_breath_s}초</b></div></div>
+    <canvas id="dcv"></canvas>
+    <p class="tip">막대 = 내가 부른 음(<span style="color:#16a34a">■</span> 가까운 반음에서 15¢ 이내 · <span style="color:#d97706">■</span> 30¢ 이내 · <span style="color:#dc2626">■</span> 30¢ 넘게 벗어남), 회색 점 = 음정 궤적. 가로선은 이 구절에 가장 잘 맞는 반음 격자입니다(전체가 평소 키보다 조금 높거나 낮은 것은 문제로 보지 않음).</p>`;
+  h += `<h3>👍 잘한 점</h3>` + (d.strengths.length ? `<ul class="fb">${d.strengths.map(s=>`<li class="good-li">✅ ${esc(s)}</li>`).join("")}</ul>` : `<p class="tip">이번 녹음에서 뚜렷하게 말할 수 있는 잘한 점은 아직 없습니다. 아래 한 가지만 먼저 해 보세요.</p>`);
+  if(top){ h += `<h3>🎯 먼저 고칠 것 — 한 번에 하나만</h3>` + issueHtml(top, d, true); }
+  else h += `<h3>🎯 먼저 고칠 것</h3><p>이 기준으로는 눈에 띄는 문제가 없습니다. 더 어려운 구절(높은 음·긴 음)로 같은 진단을 받아 보세요.</p>`;
+  if(rest.length) h += `<h3>그 밖에 보인 것 <span class="tip">(눌러서 펼치기)</span></h3>` + rest.map(i=>issueHtml(i,d,false)).join("");
+  h += `<h3>📈 지난번 대비</h3>` + compareHtml(t.id);
+  h += `<p class="tip">※ 판정 기준(30¢, 25¢, 8dB 등)은 이 도구가 임시로 정한 값이고, '흔한 원인'은 일반 보컬 지도와 코치 영상 요약에서 가져온 <b>가설</b>입니다. 반주가 섞였거나 말하는 소리가 많으면 틀릴 수 있습니다. 같은 구절을 여러 번 불러 같은 문제가 반복해서 나올 때 믿으세요.</p>`;
+  $("diag").innerHTML = h;
+  const redraw = hl => drawDiag(d, hl); redraw(top?top.where:[]);
+  $("diag").querySelectorAll("[data-iss]").forEach(el=>{ const iss = d.issues.find(i=>i.id===el.dataset.iss), dt = el.querySelector("details");
+    if(dt) dt.addEventListener("toggle",()=>{ if(dt.open) redraw(iss.where); }); });
+  window.removeEventListener("resize", window._dres); window._dres = ()=>drawDiag(d, top?top.where:[]); window.addEventListener("resize", window._dres);
 }
 
 // ===== 변동폭 · 판정 =====
@@ -635,6 +979,8 @@ function vals(set, k){ return set.map(t=>t.metrics[k]).filter(x=>x!=null && isFi
 function fmt(x, dec){ return x==null||!isFinite(x) ? "—" : Number(x).toFixed(dec); }
 function renderStats(){
   const task = $("task").value; $("taskName").textContent = "— 과제: "+TASKS[task];
+  $("phraseTip").style.display = task==="phrase" ? "" : "none";
+  if(task==="phrase"){ $("stats").innerHTML = `<div class="warn"><b>노래 구절은 이 변동폭 표를 쓰지 않습니다.</b> 위 '노래 문제점 진단'의 <b>고칠 것</b>과 <b>지난번 대비</b>를 보세요. 같은 구절을 연습 전·후로 반복해서 녹음하면 됩니다. 변동폭(자연 폭) 판정은 과제를 '한 음 5초 길게'로 바꾸면 볼 수 있습니다.</div>`; return; }
   const pool = takes.filter(t=>t.task===task && t.include!==false && (!$("target").value.trim() || t.target_label===$("target").value.trim() || !t.target_label));
   const base = pool.filter(t=>t.group==="base"), trial = pool.filter(t=>t.group==="trial");
   let h = `<div class="kpi"><div><small>기준 녹음</small><b>${base.length}회</b></div><div><small>시도 녹음</small><b>${trial.length}회</b></div></div>`;
@@ -695,7 +1041,7 @@ function renderList(){
   $("list").querySelectorAll("[data-inc]").forEach(e=>e.onchange=async()=>{ await Backend.update(e.dataset.inc,{include:e.checked}); renderStats(); });
   $("list").querySelectorAll("[data-grp]").forEach(e=>e.onchange=async()=>{ await Backend.update(e.dataset.grp,{group:e.value}); renderStats(); });
   $("list").querySelectorAll("[data-fb]").forEach(e=>e.onclick=()=>{ showFb(takes.find(t=>t.id===e.dataset.fb)); window.scrollTo({top:$("fbCard").offsetTop-10,behavior:"smooth"}); });
-  $("list").querySelectorAll("[data-del]").forEach(e=>e.onclick=async()=>{ if(e.dataset.sure!=="1"){ e.dataset.sure="1"; e.textContent="정말 삭제?"; setTimeout(()=>{ e.dataset.sure=""; e.textContent="삭제"; },3000); return; } await Backend.remove(e.dataset.del); render(); });
+  $("list").querySelectorAll("[data-del]").forEach(e=>e.onclick=async()=>{ if(e.dataset.sure!=="1"){ e.dataset.sure="1"; e.textContent="정말 삭제?"; setTimeout(()=>{ e.dataset.sure=""; e.textContent="삭제"; },3000); return; } await Backend.remove(e.dataset.del); delete diagSum[e.dataset.del]; delete diagMem[e.dataset.del]; saveDiag(); render(); });
 }
 function render(){ renderStats(); renderList(); }
 function csvText(){
@@ -711,13 +1057,14 @@ $("csv").onclick = async () => {
   say((await copyText(txt)) ? "CSV를 클립보드에 복사했습니다. 메모·메일 등에 붙여넣으세요." : "아래 글상자의 CSV를 직접 선택해 복사하세요.","ok");
 };
 $("bkCopy").onclick = async () => {
-  const txt = JSON.stringify({v:1, takes}); $("bkBox").style.display=""; $("bkText").value = txt; $("bkGo").style.display="none";
+  const txt = JSON.stringify({v:1, takes, diag:diagSum}); $("bkBox").style.display=""; $("bkText").value = txt; $("bkGo").style.display="none";
   say((await copyText(txt)) ? "기록 백업을 클립보드에 복사했습니다. 메모 앱 등에 붙여넣어 보관하세요." : "아래 글상자의 글을 직접 선택해 복사하세요.","ok");
 };
 $("bkRestore").onclick = () => { $("bkBox").style.display=""; $("bkText").value=""; $("bkGo").style.display=""; $("bkText").focus(); };
 $("bkGo").onclick = () => {
   try{ const j = JSON.parse($("bkText").value); if(!j || !Array.isArray(j.takes)) throw new Error("형식이 다릅니다");
     const have = new Set(takes.map(t=>t.id)); let add=0; for(const t of j.takes) if(t && t.id && t.metrics && !have.has(t.id)){ takes.push(t); add++; }
+    if(j.diag && typeof j.diag==="object"){ for(const k in j.diag) if(!diagSum[k]) diagSum[k]=j.diag[k]; saveDiag(); }
     lsSave(); render(); say(`${add}개를 복원했습니다(이미 있는 것은 건너뜀).`,"ok"); $("bkBox").style.display="none";
   }catch(e){ say("복원하지 못했습니다: "+esc(e.message),"err"); }
 };
