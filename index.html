@@ -31,6 +31,10 @@ button:disabled{opacity:.5;cursor:default}
 .meter i{display:block;height:100%;width:0;background:#16a34a;transition:width .06s}
 .meter i.hot{background:#dc2626}
 .tip{font-size:13px;color:var(--mut)}
+.guide{background:#fff8ec;border-color:#f0d9b0}
+.guide summary{cursor:pointer;font-size:16px}
+.steps{margin:6px 0 8px;padding-left:0;list-style:none}
+.steps li{margin:0 0 8px;padding:8px 10px;background:#fff;border:1px solid #f0d9b0;border-radius:8px;line-height:1.55}
 .tip b{color:var(--ink)}
 .warn{background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:8px 12px;font-size:13.5px;margin:8px 0}
 .err{background:#fee2e2;border-color:#fca5a5}
@@ -106,9 +110,22 @@ textarea{width:100%;min-height:90px;font:12px/1.4 monospace;border:1px solid var
 <body>
 <div class="wrap">
   <h1>내 목소리 변동폭 측정기</h1>
-  <p class="sub">같은 소리를 여러 번 녹음하면 지표가 얼마나 저절로 흔들리는지(자연 변동폭)를 알 수 있습니다. 그 뒤 연습한 소리가 그 폭을 <b>벗어나야만</b> "변했다"고 판정합니다. 오디오는 이 컴퓨터 밖으로 나가지 않습니다.</p>
+  <p class="sub">내 목소리를 숫자로 재서, <b>연습이 진짜 효과가 있었는지</b> 확인하는 도구입니다. 오디오는 이 기기 밖으로 나가지 않습니다.</p>
 
   <div class="mode" id="mode" style="display:none"></div>
+
+  <details class="card guide" open>
+    <summary><b>처음이라면 — 이걸로 뭘 하나요? (눌러서 접기)</b></summary>
+    <p style="margin:10px 0 6px"><b>한 줄 요약:</b> 같은 소리를 몇 번 녹음해서 "내 목소리는 원래 이만큼 흔들린다"를 먼저 알아 두고, 연습한 뒤에 그 폭보다 <b>더 나아졌는지</b> 확인합니다. 노래를 듣고 평가해 주는 도구가 아니라, <b>한 음을 얼마나 정확하고 안정적으로 내는지</b> 재는 도구입니다.</p>
+    <ol class="steps">
+      <li><b>① 기준 만들기 (5분)</b> — 아래 '이번 묶음'을 <b>기준</b>으로 두고, 편한 음으로 "아~"를 <b>5초씩 5번</b> 녹음합니다. 평소 소리 그대로. 녹음할 때마다 바로 아래에 <i>음정이 맞는지 · 음이 안 흔들리는지 · 몇 초 이어졌는지</i>가 나옵니다.</li>
+      <li><b>② 내 변동폭 보기</b> — 5번이 쌓이면 ③ 판정표에 "같은 소리를 내도 저절로 이만큼 흔들린다"가 나옵니다. 이게 내 기준선입니다.</li>
+      <li><b>③ 연습 하나 하기 (3분)</b> — 예: 어깨·턱 힘 빼기, 빨대로 불며 소리 내기, 입술 떨기 중 <b>하나만</b> 고릅니다. 메모칸에 적어 두세요.</li>
+      <li><b>④ 시도 녹음 (2~3번)</b> — 묶음을 <b>시도</b>로 바꾸고 똑같이 5초 "아~"를 2~3번 녹음합니다.</li>
+      <li><b>⑤ 판정 보기</b> — ③ 판정표에서 <b>음정 오차 · 음 흔들림 · 이어진 길이</b>가 기준선 밖으로 나가 <b>좋아짐</b>이면 효과 있음, 안쪽이면 "차이 없음(우연일 수 있음)"입니다.</li>
+    </ol>
+    <p class="tip">조건을 매번 똑같이 하세요(마이크 거리·장소·자세). 폰으로 한 기록은 폰으로만 비교하세요. 이 도구는 아직 <b>단음 안정성</b>만 잽니다 — 노래 전체의 문제점 진단은 다음 단계입니다.</p>
+  </details>
 
   <div class="card">
     <h2>① 무엇을 녹음할까</h2>
@@ -484,7 +501,11 @@ function updateModeBanner(){
     + "음정 추적이 PC 서버 모드와 다른 방식(YIN)이라 <b>PC 기록과 같은 기준선에 섞어 쓰지 마세요.</b> "
     + (lsBroken ? "<br><b style='color:#b91c1c'>⚠ 이 화면에서는 기록 저장이 막혀 있습니다. 새로고침하면 사라집니다. 아래 '기록 백업 복사'로 그때그때 옮겨 두세요.</b>" : "");
   $("bk").style.display=""; $("csvTip").textContent="폰에서는 녹음 원본이 새로고침하면 사라집니다(지표 숫자는 남음).";
-  $("phoneHow").style.display=""; $("capLbl").style.display="";
+  // 마이크가 될 만한 곳(안전한 주소 + 액자(iframe) 아님)이면 '파일 올리기' 안내는 숨기고 보조로만 둔다
+  let framed = false; try{ framed = window.self !== window.top; }catch(_){ framed = true; }
+  const micOk = !!(window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && !framed;
+  if(micOk){ $("fileLbl").firstChild.textContent = "또는 녹음 파일 올리기 (wav·mp3·m4a) "; }
+  else { $("phoneHow").style.display=""; $("capLbl").style.display=""; }
 }
 async function loadTakes(){ await Backend.init(); updateModeBanner(); render(); }
 
